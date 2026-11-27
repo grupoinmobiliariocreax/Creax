@@ -1,0 +1,123 @@
+/* Navbar transparente sobre el Hero (Home). Selectores dobles para prevalecer sobre .navbar de globals.css. */
+.navbar.navbar--overlay {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  right: 0;
+  left: 0;
+  background: transparent;
+  box-shadow: none;
+  transition:
+    background-color 280ms ease,
+    box-shadow 280ms ease;
+}
+
+.navbar--overlay:not(.navbar--solid) .navbar-link,
+.navbar--overlay:not(.navbar--solid) .navbar-contact-text {
+  text-shadow: 0 0 10px rgb(255 255 255 / 85%);
+}
+
+.navbar.navbar--overlay.navbar--solid {
+  background: #fff;
+  box-shadow: 0 4px 16px rgb(15 44 89 / 10%);
+}
+
+/* Los enlaces internos (/#proyectos) no quedan tapados por la barra fija. */
+:root:has(.navbar--overlay) {
+  scroll-padding-top: 80px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar.navbar--overlay {
+    transition: none;
+  }
+}
+
+/* Grupo derecho: selector de idioma + teléfono */
+.navbar .navbar-actions {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  justify-self: end;
+  gap: clamp(10px, 1.4vw, 20px);
+}
+
+.navbar-actions .navbar-contact {
+  justify-self: auto;
+}
+
+/* Selector de idioma (ES / EN) */
+.language-switcher {
+  display: inline-flex;
+  height: 36px;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 7px;
+  padding: 0 14px 0 11px;
+  border: 2px solid rgb(255 255 255 / 90%);
+  border-radius: 999px;
+  background: var(--navy);
+  box-shadow:
+    0 0 0 1.5px rgb(15 44 89 / 55%),
+    0 4px 12px rgb(15 44 89 / 22%);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    transform 180ms ease;
+}
+
+.language-switcher svg {
+  width: 17px;
+  height: 17px;
+  color: #6fb3ff;
+}
+
+.language-switcher:hover {
+  background: #163d78;
+  transform: translateY(-1px);
+}
+
+.language-switcher:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  .navbar .navbar-actions {
+    gap: 8px;
+  }
+
+  .language-switcher {
+    height: 32px;
+    gap: 5px;
+    padding: 0 10px 0 8px;
+    font-size: 12px;
+  }
+
+  .language-switcher svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+@media (max-width: 420px) {
+  .language-switcher {
+    padding: 0 8px 0 7px;
+  }
+
+  .language-switcher svg {
+    display: none;
+  }
+}
+
+/* Pantallas muy angostas: se oculta el icono del teléfono para que quepa el selector de idioma. */
+@media (max-width: 360px) {
+  .navbar-actions .navbar-contact-icon {
+    display: none;
+  }
+}

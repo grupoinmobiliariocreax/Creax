@@ -1,0 +1,29 @@
+/* Tarjetas de testimonios: crecen un poco al pasar el cursor. Selectores dobles para prevalecer sobre globals.css. */
+.testimonial-card.testimonial-card {
+  position: relative;
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease,
+    border-color 220ms ease;
+}
+
+@media (hover: hover) {
+  .testimonial-card.testimonial-card:hover,
+  .testimonial-card.testimonial-card:focus-within {
+    z-index: 1;
+    border-color: #c9d6ec;
+    box-shadow: 0 24px 44px rgb(15 44 89 / 20%);
+    transform: scale(1.07);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .testimonial-card.testimonial-card {
+    transition: none;
+  }
+
+  .testimonial-card.testimonial-card:hover,
+  .testimonial-card.testimonial-card:focus-within {
+    transform: none;
+  }
+}

@@ -1,0 +1,528 @@
+.referral-frame .navbar-link--active {
+  box-shadow: inset 0 -2px 0 #1565c0;
+  color: #1565c0;
+}
+
+.referral-page {
+  --referral-gold: #d4af37;
+  --referral-gold-deep: #c39a22;
+  --referral-gold-text: #a8841c;
+  --referral-blue: #1565c0;
+  --referral-input-line: #c3c8d1;
+  --referral-text: #4d5668;
+  background: #fff;
+  color: var(--ink);
+}
+
+.referral-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Hero dorado con patrón de triángulos */
+.referral-hero {
+  background-color: var(--referral-gold);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='62' viewBox='0 0 72 62'%3E%3Cpath d='M0 0h72L36 62Z' fill='%23fff' fill-opacity='.09'/%3E%3Cpath d='M36 0 54 31H18Z' fill='%23000' fill-opacity='.035'/%3E%3C/svg%3E"),
+    linear-gradient(135deg, #dcbb45 0%, #d2ad33 45%, #c9a52c 100%);
+  background-size: 72px 62px, cover;
+}
+
+.referral-hero-inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: clamp(30px, 4vw, 52px) clamp(18px, 3vw, 40px) clamp(32px, 4vw, 52px);
+}
+
+.referral-hero-heading {
+  margin-bottom: clamp(20px, 2.5vw, 32px);
+  color: #fff;
+}
+
+.referral-hero-heading h1 {
+  max-width: 13ch;
+  margin: 0;
+  font-size: clamp(30px, 3.6vw, 46px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+.referral-hero-heading p {
+  max-width: 40ch;
+  margin: 8px 0 0;
+  font-size: clamp(13px, 1.1vw, 15px);
+  line-height: 1.45;
+}
+
+.referral-hero-heading strong {
+  font-weight: 800;
+}
+
+.referral-hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(18px, 3vw, 40px);
+}
+
+/* Pasos */
+.referral-steps {
+  display: grid;
+  gap: clamp(12px, 1.5vw, 18px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.referral-step {
+  display: grid;
+  min-height: 92px;
+  grid-template-columns: clamp(56px, 6vw, 80px) minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 10px 24px rgb(92 68 0 / 18%);
+}
+
+.referral-step-number {
+  display: grid;
+  place-items: center;
+  background: var(--referral-blue);
+  color: #fff;
+  font-size: clamp(26px, 2.6vw, 34px);
+  font-weight: 800;
+}
+
+.referral-step-body {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 14px clamp(14px, 2vw, 26px);
+  text-align: center;
+}
+
+.referral-step-icon {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  margin-bottom: 4px;
+  color: var(--referral-gold-text);
+}
+
+.referral-step-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.referral-step h2 {
+  margin: 0 0 4px;
+  color: var(--referral-gold-text);
+  font-size: clamp(13px, 1.05vw, 15px);
+  font-weight: 800;
+}
+
+.referral-step p {
+  max-width: 44ch;
+  margin: 0;
+  color: var(--referral-text);
+  font-size: clamp(10px, 0.8vw, 11.5px);
+  line-height: 1.5;
+}
+
+/* Tarjeta del formulario */
+.referral-form-card {
+  min-width: 0;
+  padding: clamp(18px, 2vw, 26px) clamp(16px, 2vw, 22px);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 14px 34px rgb(92 68 0 / 22%);
+}
+
+.referral-form {
+  display: grid;
+  gap: 16px;
+}
+
+.referral-fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.referral-fieldset--referred {
+  padding-top: 18px;
+  border-top: 1px solid #eceff4;
+}
+
+.referral-fieldset legend {
+  margin-bottom: 12px;
+  padding: 0;
+  color: var(--ink);
+  font-size: clamp(12px, 1vw, 14px);
+  font-weight: 700;
+}
+
+.referral-fieldset--referred legend {
+  float: left;
+  width: 100%;
+}
+
+.referral-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  clear: both;
+}
+
+.referral-field {
+  min-width: 0;
+}
+
+.referral-field--full {
+  grid-column: 1 / -1;
+}
+
+.referral-field input,
+.referral-select {
+  width: 100%;
+  height: 33px;
+  padding: 0 9px;
+  border: 1px solid var(--referral-input-line);
+  border-radius: 2px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.referral-field input::placeholder {
+  color: #9aa1ad;
+}
+
+.referral-field input:focus,
+.referral-select:focus {
+  border-color: var(--referral-blue);
+  outline: none;
+  box-shadow: 0 0 0 3px rgb(21 101 192 / 14%);
+}
+
+.referral-field input:user-invalid,
+.referral-select:user-invalid {
+  border-color: #d9534f;
+}
+
+.referral-select {
+  height: 33px;
+  padding: 0 32px 0 12px;
+  border-color: #9db6e2;
+  border-radius: 20px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%231565c0' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-position: right 12px center;
+  background-repeat: no-repeat;
+  color: var(--ink);
+  font-size: 11px;
+  cursor: pointer;
+  appearance: none;
+}
+
+.referral-select:invalid {
+  color: #5c6676;
+}
+
+.referral-select option {
+  color: var(--ink);
+}
+
+.referral-terms {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 0 4px;
+  color: var(--referral-text);
+  font-size: 11px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.referral-terms input {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 auto;
+  margin: 2px 0 0;
+  accent-color: var(--referral-blue);
+}
+
+.referral-terms a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.referral-terms a:hover {
+  text-decoration: underline;
+}
+
+.referral-submit {
+  justify-self: center;
+  min-width: min(100%, 132px);
+  height: 36px;
+  margin-top: 6px;
+  padding: 0 44px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--referral-gold);
+  box-shadow: 0 8px 18px rgb(212 175 55 / 35%);
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.referral-submit:hover:not(:disabled) {
+  background: var(--referral-gold-deep);
+  transform: translateY(-1px);
+}
+
+.referral-submit:focus-visible {
+  outline: 3px solid rgb(21 101 192 / 35%);
+  outline-offset: 3px;
+}
+
+.referral-submit:disabled {
+  cursor: wait;
+  opacity: 0.78;
+}
+
+.referral-message {
+  min-height: 0;
+  margin: 0;
+  color: #2f7d32;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.referral-message:empty {
+  display: none;
+}
+
+.referral-message--error {
+  color: #c0392b;
+}
+
+/* Beneficios */
+.referral-benefits {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: clamp(36px, 4.5vw, 56px) clamp(18px, 3vw, 40px) clamp(40px, 5vw, 64px);
+}
+
+.referral-benefits-heading {
+  margin: 0 auto clamp(22px, 3vw, 32px);
+  text-align: center;
+}
+
+.referral-benefits-heading span {
+  color: var(--referral-blue);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.referral-benefits-heading h2 {
+  margin: 4px 0 8px;
+  color: var(--navy);
+  font-size: clamp(22px, 2.3vw, 30px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.referral-benefits-heading p {
+  max-width: 62ch;
+  margin: 0 auto;
+  color: #6b7383;
+  font-size: clamp(11px, 0.9vw, 13px);
+  line-height: 1.5;
+}
+
+.referral-benefit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 22px);
+}
+
+.referral-benefit {
+  min-width: 0;
+  padding: clamp(14px, 1.6vw, 20px);
+  border-radius: 10px;
+  background: #f6f8fb;
+}
+
+.referral-benefit-icon {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  margin-bottom: 14px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.referral-benefit-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.referral-benefit-icon--money {
+  background: #dbe8fb;
+  color: var(--referral-blue);
+}
+
+.referral-benefit-icon--people {
+  background: #dcf4e3;
+  color: #2f9e55;
+}
+
+.referral-benefit-icon--shield {
+  background: #fbefc8;
+  color: #c08d0f;
+}
+
+.referral-benefit h3 {
+  margin: 0 0 6px;
+  color: var(--ink);
+  font-size: clamp(12px, 1vw, 14px);
+  font-weight: 700;
+}
+
+.referral-benefit p {
+  margin: 0;
+  color: var(--referral-text);
+  font-size: clamp(10px, 0.8vw, 11.5px);
+  line-height: 1.55;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .referral-hero-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .referral-step p,
+  .referral-benefit p {
+    font-size: 12px;
+  }
+
+  .referral-field input,
+  .referral-select {
+    height: 40px;
+    font-size: 14px;
+  }
+
+  .referral-terms {
+    font-size: 12px;
+  }
+
+  .referral-submit {
+    height: 42px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 760px) {
+  .referral-benefit-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .referral-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .referral-hero-heading h1 {
+    max-width: none;
+  }
+
+  .referral-step {
+    grid-template-columns: 52px minmax(0, 1fr);
+  }
+
+  .referral-submit {
+    width: 100%;
+  }
+}
+
+/* Tarjetas de pasos 1-2-3: un poco más angostas y más altas */
+.referral-steps.referral-steps {
+  width: 78%;
+  justify-self: end;
+}
+
+.referral-steps .referral-step.referral-step {
+  min-height: 160px;
+}
+
+.referral-steps .referral-step .referral-step-body {
+  padding-block: 26px;
+}
+
+@media (max-width: 900px) {
+  .referral-steps.referral-steps {
+    width: min(100%, 560px);
+  }
+
+  .referral-steps .referral-step.referral-step {
+    min-height: 136px;
+  }
+}
+
+/* Formulario más cerca de los pasos y un poco más alto */
+.referral-hero-layout.referral-hero-layout {
+  column-gap: clamp(14px, 1.6vw, 22px);
+}
+
+.referral-hero-layout .referral-form-card.referral-form-card {
+  padding: clamp(28px, 3vw, 40px) clamp(18px, 2.2vw, 28px);
+}
+
+.referral-hero-layout .referral-form-card .referral-form {
+  gap: 22px;
+}
+
+@media (max-width: 900px) {
+  .referral-steps.referral-steps {
+    justify-self: center;
+  }
+}
+
+/* Formulario menos ancho, pegado a las tarjetas de pasos */
+.referral-hero-layout .referral-form-card.referral-form-card {
+  width: 82%;
+  justify-self: start;
+}
+
+@media (max-width: 900px) {
+  .referral-hero-layout .referral-form-card.referral-form-card {
+    width: min(100%, 560px);
+    justify-self: center;
+  }
+}

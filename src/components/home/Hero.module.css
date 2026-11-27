@@ -1,0 +1,201 @@
+/* Hero con video a pantalla completa. Selectores dobles para prevalecer sobre .hero de globals.css. */
+.hero.hero--video {
+  display: block;
+  width: 100%;
+  /* El Navbar se superpone al video, así que el Hero ocupa toda la pantalla. */
+  min-height: max(440px, calc(100svh / var(--page-zoom)));
+  padding: 0;
+  overflow: hidden;
+}
+
+.hero--video .hero-video {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Velo claro arriba para que el logo y los textos del Navbar transparente se lean sobre el video. */
+.hero--video .hero-shade {
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 55%) 0, rgb(255 255 255 / 0%) 120px),
+    radial-gradient(ellipse 70% 55% at 50% 52%, rgb(9 17 31 / 38%), rgb(9 17 31 / 0%) 100%),
+    linear-gradient(rgb(9 17 31 / 26%), rgb(9 17 31 / 26%));
+}
+
+/* Frase principal centrada sobre el video */
+.hero--video .hero-content {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 90px clamp(20px, 6vw, 96px) 40px;
+  color: #fff;
+  text-align: center;
+  pointer-events: none;
+}
+
+.hero--video .hero-headline {
+  max-width: 14em;
+  margin: 0;
+  color: #fff;
+  font-size: clamp(29px, 4.4vw, 70px);
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+  text-transform: uppercase;
+  text-shadow: 0 3px 22px rgb(0 0 0 / 45%);
+  text-wrap: balance;
+  animation: hero-copy-in 700ms ease-out both;
+}
+
+.hero--video .hero-subtitle {
+  max-width: 62ch;
+  margin: clamp(14px, 1.6vw, 24px) 0 0;
+  color: rgb(255 255 255 / 92%);
+  font-size: clamp(15px, 1.55vw, 24px);
+  font-weight: 400;
+  line-height: 1.4;
+  text-shadow: 0 2px 12px rgb(0 0 0 / 55%);
+  text-wrap: balance;
+  animation: hero-copy-in 700ms 150ms ease-out both;
+}
+
+/* Botón "Informes" (WhatsApp) bajo la frase, con el estilo azul del selector de idioma */
+.hero--video .hero-informes {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: clamp(20px, 2.4vw, 34px);
+  padding: 11px 26px 11px 20px;
+  border: 2px solid rgb(255 255 255 / 90%);
+  border-radius: 14px;
+  background: var(--navy);
+  box-shadow:
+    0 0 0 1.5px rgb(15 44 89 / 55%),
+    0 8px 22px rgb(0 0 0 / 30%);
+  color: #fff;
+  font-size: clamp(16px, 1.35vw, 20px);
+  font-weight: 800;
+  text-decoration: none;
+  pointer-events: auto;
+  transition:
+    background-color 180ms ease,
+    transform 180ms ease;
+  animation: hero-copy-in 700ms 300ms ease-out both;
+}
+
+.hero--video .hero-informes svg {
+  width: 1.2em;
+  height: 1.2em;
+}
+
+.hero--video .hero-informes:hover {
+  background: #163d78;
+  transform: translateY(-2px);
+}
+
+.hero--video .hero-informes:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+@keyframes hero-copy-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero--video .hero-headline,
+  .hero--video .hero-subtitle,
+  .hero--video .hero-informes {
+    animation: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero.hero--video {
+    min-height: clamp(500px, 100svh, 828px);
+    padding: 0;
+  }
+}
+
+/* Redes sociales en la esquina inferior derecha del video. Al ser absolute, se van con el video al hacer scroll. */
+.hero--video .hero-social {
+  position: absolute;
+  z-index: 2;
+  right: 24px;
+  bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero--video .hero-social-link {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  overflow: hidden;
+  border: 2px solid rgb(255 255 255 / 85%);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 3px 12px rgb(0 0 0 / 28%);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.hero--video .hero-social-link:hover,
+.hero--video .hero-social-link:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgb(0 0 0 / 35%);
+}
+
+.hero--video .hero-social-link:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+.hero--video .hero-social-link img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 760px) {
+  .hero--video .hero-social {
+    right: 16px;
+    bottom: 18px;
+    gap: 8px;
+  }
+
+  .hero--video .hero-social-link {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (max-width: 340px) {
+  .hero--video .hero-social {
+    right: 12px;
+    gap: 6px;
+  }
+
+  .hero--video .hero-social-link {
+    width: 36px;
+    height: 36px;
+  }
+}

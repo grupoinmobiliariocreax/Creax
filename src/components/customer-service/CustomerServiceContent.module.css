@@ -1,0 +1,553 @@
+.customer-service-frame .navbar-link--active {
+  box-shadow: inset 0 -2px 0 #073b9c;
+  color: #073b9c;
+}
+
+.customer-service-page {
+  --service-blue: #073b9c;
+  --service-blue-dark: #062a70;
+  --service-gold: #d4af37;
+  --service-gold-hover: #c29f2d;
+  --service-text: #4d5668;
+  --service-line: #e5e9f2;
+  background: #fff;
+  color: var(--ink);
+}
+
+.customer-service-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.customer-service-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(36px, 5vw, 64px) 24px 40px;
+  border-bottom: 1px solid var(--service-line);
+  background: linear-gradient(180deg, #f7f9fe 0%, #fff 100%);
+  text-align: center;
+}
+
+.customer-service-hero-icon {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  margin-bottom: 20px;
+  border-radius: 50%;
+  background: #e8effb;
+  color: var(--service-blue);
+}
+
+.customer-service-hero-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.customer-service-hero h1 {
+  max-width: 680px;
+  margin: 0;
+  color: var(--service-blue);
+  font-size: clamp(34px, 5vw, 54px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+}
+
+.customer-service-hero h1 span {
+  color: var(--service-gold);
+}
+
+.customer-service-hero > p:not(.customer-service-selection) {
+  max-width: 660px;
+  margin: 20px 0 28px;
+  color: var(--service-text);
+  font-size: clamp(15px, 1.5vw, 17px);
+  line-height: 1.6;
+}
+
+.customer-service-hero strong {
+  color: var(--ink);
+}
+
+.customer-service-project-select {
+  position: relative;
+  width: min(100%, 370px);
+}
+
+.customer-service-project-select select {
+  width: 100%;
+  min-height: 56px;
+  padding: 0 52px;
+  border: 0;
+  border-radius: 999px;
+  appearance: none;
+  background: var(--service-gold);
+  box-shadow: 0 8px 18px rgb(212 175 55 / 34%);
+  color: var(--navy);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-align: center;
+  text-transform: uppercase;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.customer-service-project-select select:hover {
+  transform: translateY(-1px);
+  background: var(--service-gold-hover);
+}
+
+.customer-service-project-select select:focus-visible,
+.customer-service-card-action:focus-visible,
+.customer-service-commitment a:focus-visible {
+  outline: 3px solid var(--service-blue);
+  outline-offset: 3px;
+}
+
+.customer-service-project-select option {
+  background: #fff;
+  color: var(--ink);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.customer-service-select-chevron {
+  position: absolute;
+  top: 50%;
+  right: 26px;
+  width: 8px;
+  height: 8px;
+  transform: translateY(-70%) rotate(45deg);
+  border-right: 2px solid var(--navy);
+  border-bottom: 2px solid var(--navy);
+  pointer-events: none;
+}
+
+.customer-service-selection {
+  min-height: 22px;
+  margin: 14px 0 0;
+  color: var(--service-text);
+  font-size: 14px;
+}
+
+.customer-service-selection a {
+  color: var(--service-blue);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.customer-service-channels {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: clamp(28px, 4vw, 44px) clamp(18px, 3vw, 32px) clamp(32px, 4vw, 48px);
+}
+
+.customer-service-section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 30px;
+}
+
+.customer-service-section-header h2 {
+  margin: 10px 0 0;
+  color: var(--service-blue);
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.customer-service-section-header > p {
+  max-width: 400px;
+  margin: 0;
+  color: var(--service-text);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.customer-service-badge {
+  display: inline-flex;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #e8effb;
+  color: var(--service-blue);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.customer-service-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.customer-service-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 22px;
+  border: 1px solid var(--service-line);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 6px 16px rgb(26 39 69 / 6%);
+  transition: box-shadow 160ms ease, transform 160ms ease;
+}
+
+.customer-service-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgb(26 39 69 / 10%);
+}
+
+.customer-service-card-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  margin-bottom: 18px;
+  border-radius: 10px;
+  background: #e8effb;
+  color: var(--service-blue);
+}
+
+.customer-service-card-icon svg {
+  width: 23px;
+  height: 23px;
+}
+
+.customer-service-card-icon-gold {
+  background: rgb(212 175 55 / 18%);
+  color: var(--navy);
+}
+
+.customer-service-eyebrow {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.customer-service-support {
+  color: #a3128a;
+}
+
+.customer-service-legal {
+  color: var(--service-blue);
+}
+
+.customer-service-gold {
+  color: var(--service-gold);
+}
+
+.customer-service-card h3 {
+  min-height: 48px;
+  margin: 6px 0 10px;
+  color: var(--ink);
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.customer-service-card > p {
+  flex: 1;
+  margin: 0 0 16px;
+  color: var(--service-text);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.customer-service-card ul {
+  display: grid;
+  width: 100%;
+  gap: 9px;
+  margin: 0 0 20px;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--service-line);
+  list-style: none;
+}
+
+.customer-service-card li {
+  position: relative;
+  padding-left: 18px;
+  color: #343c4b;
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+
+.customer-service-card li::before {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 4px;
+  height: 8px;
+  transform: rotate(45deg);
+  border-right: 1.6px solid var(--service-blue);
+  border-bottom: 1.6px solid var(--service-blue);
+  content: "";
+}
+
+.customer-service-card-action {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding: 0 14px;
+  border-radius: 8px;
+  background: #eef3fc;
+  color: var(--service-blue-dark);
+  font-size: 13.5px;
+  font-weight: 700;
+  transition: background 160ms ease;
+}
+
+.customer-service-card-action:hover {
+  background: #dfe8f8;
+}
+
+.customer-service-card-action-gold {
+  background: var(--service-gold);
+  color: var(--navy);
+}
+
+.customer-service-card-action-gold:hover {
+  background: var(--service-gold-hover);
+}
+
+.customer-service-commitment {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: 32px;
+  padding: clamp(22px, 3vw, 32px);
+  border-radius: 16px;
+  background: linear-gradient(110deg, #062a70 0%, #0b49bd 100%);
+  box-shadow: 0 12px 24px rgb(8 29 76 / 18%);
+  color: #fff;
+}
+
+.customer-service-commitment-icon {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 12%);
+  color: var(--service-gold);
+}
+
+.customer-service-commitment-icon svg {
+  width: 30px;
+  height: 30px;
+}
+
+.customer-service-commitment > div {
+  flex: 1;
+}
+
+.customer-service-commitment h2 {
+  margin: 0 0 6px;
+  font-size: clamp(18px, 2vw, 23px);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.customer-service-commitment p {
+  max-width: 680px;
+  margin: 0;
+  color: #dbe6fb;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.customer-service-commitment a {
+  display: inline-flex;
+  min-height: 44px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--service-blue-dark);
+  font-size: 13.5px;
+  font-weight: 800;
+  text-align: center;
+  transition: background 160ms ease;
+}
+
+.customer-service-commitment a:hover {
+  background: #f4e9c4;
+}
+
+@media (max-width: 1120px) {
+  .customer-service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .customer-service-card h3 {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .customer-service-section-header,
+  .customer-service-commitment {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .customer-service-section-header {
+    gap: 12px;
+  }
+
+  .customer-service-commitment a {
+    width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  .customer-service-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .customer-service-project-select select {
+    padding: 0 40px;
+    font-size: 12.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .customer-service-project-select select,
+  .customer-service-card,
+  .customer-service-card-action,
+  .customer-service-commitment a {
+    transition: none;
+  }
+
+  .customer-service-project-select select:hover,
+  .customer-service-card:hover {
+    transform: none;
+  }
+}
+
+/* Tarjetas de "Canales de Atención y Servicios" en dorado (mismo degradado que las franjas doradas del sitio).
+   Los textos pasan a azul marino para leerse bien sobre el dorado. */
+.customer-service-grid .customer-service-card.customer-service-card {
+  border-color: rgb(160 122 20 / 45%);
+  background: linear-gradient(150deg, #d9b941 0%, #f1dc98 52%, #cba42c 100%);
+  box-shadow: 0 8px 20px rgb(120 90 10 / 18%);
+}
+
+.customer-service-grid .customer-service-card.customer-service-card:hover {
+  box-shadow: 0 16px 30px rgb(120 90 10 / 28%);
+}
+
+.customer-service-grid .customer-service-card .customer-service-card-icon {
+  background: rgb(255 255 255 / 70%);
+  color: var(--navy);
+}
+
+.customer-service-grid .customer-service-card .customer-service-eyebrow {
+  color: #6b1d12;
+}
+
+.customer-service-grid .customer-service-card h3 {
+  color: var(--navy);
+}
+
+.customer-service-grid .customer-service-card > p {
+  color: #2b3446;
+}
+
+.customer-service-grid .customer-service-card ul {
+  border-top-color: rgb(15 44 89 / 22%);
+}
+
+.customer-service-grid .customer-service-card li {
+  color: #1f2a3d;
+}
+
+.customer-service-grid .customer-service-card li::before {
+  border-color: var(--navy);
+}
+
+.customer-service-grid .customer-service-card .customer-service-card-action {
+  background: rgb(255 255 255 / 82%);
+  color: var(--navy);
+}
+
+.customer-service-grid .customer-service-card .customer-service-card-action:hover {
+  background: #fff;
+}
+
+/* El botón de WhatsApp, que ya era dorado, pasa a azul marino para destacar sobre la tarjeta */
+.customer-service-grid .customer-service-card .customer-service-card-action-gold {
+  background: var(--navy);
+  color: #fff;
+}
+
+.customer-service-grid .customer-service-card .customer-service-card-action-gold:hover {
+  background: #163d78;
+}
+
+/* Al pasar el cursor, la tarjeta crece y sube un poco (más visible que antes) */
+.customer-service-grid .customer-service-card.customer-service-card {
+  position: relative;
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+
+@media (hover: hover) {
+  .customer-service-grid .customer-service-card.customer-service-card:hover {
+    z-index: 1;
+    box-shadow: 0 26px 46px rgb(120 90 10 / 35%);
+    transform: translateY(-6px) scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .customer-service-grid .customer-service-card.customer-service-card {
+    transition: none;
+  }
+
+  .customer-service-grid .customer-service-card.customer-service-card:hover {
+    transform: none;
+  }
+}
+
+/* Ilustración de Servicio al Cliente sobre el título (reemplaza el icono de audífonos) */
+.customer-service-hero .customer-service-hero-image {
+  display: block;
+  width: clamp(220px, 26vw, 360px);
+  height: auto;
+  margin: 0 auto 22px;
+}
+
+@media (max-width: 560px) {
+  .customer-service-hero .customer-service-hero-image {
+    width: min(78vw, 280px);
+    margin-bottom: 16px;
+  }
+}
+
+/* Franja azul "Compromiso de Calidad Estructural": un poco más alta */
+.customer-service-commitment.customer-service-commitment {
+  min-height: clamp(180px, 15vw, 220px);
+  padding-block: clamp(34px, 4vw, 48px);
+}

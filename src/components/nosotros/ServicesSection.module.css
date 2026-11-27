@@ -1,0 +1,74 @@
+/* Tarjetas de "Nuestros Valores": menos anchas y más altas. Selectores dobles para prevalecer sobre globals.css. */
+.values-grid.values-grid {
+  max-width: 1120px;
+  gap: 22px;
+}
+
+.values-grid.values-grid .value-card {
+  min-height: 320px;
+  padding: 24px 22px 22px;
+}
+
+@media (max-width: 760px) {
+  .values-grid.values-grid {
+    max-width: 560px;
+    gap: 14px;
+  }
+
+  .values-grid.values-grid .value-card {
+    min-height: 260px;
+    padding: 20px 16px 18px;
+  }
+}
+
+/* Al pasar el cursor, la tarjeta crece un poco (igual que los testimonios del Home) */
+.values-grid.values-grid .value-card {
+  position: relative;
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+
+@media (hover: hover) {
+  .values-grid.values-grid .value-card:hover {
+    z-index: 1;
+    box-shadow: 0 24px 44px rgb(52 14 12 / 30%);
+    transform: scale(1.07);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .values-grid.values-grid .value-card {
+    transition: none;
+  }
+
+  .values-grid.values-grid .value-card:hover {
+    transform: none;
+  }
+}
+
+/* Tarjetas de valores: ilustración centrada arriba, y debajo el título y el texto, también centrados */
+.values-grid.values-grid .value-card {
+  align-items: center;
+  text-align: center;
+}
+
+.values-grid .value-card .value-image {
+  display: block;
+  width: clamp(76px, 7vw, 96px);
+  height: auto;
+  margin: 4px auto 6px;
+}
+
+/* Valor sin ilustración todavía: su icono se muestra más grande y centrado */
+.values-grid .value-card .value-icon {
+  width: clamp(76px, 7vw, 96px);
+  height: clamp(76px, 7vw, 96px);
+  margin: 4px auto 6px;
+  border-radius: 22px;
+}
+
+.values-grid .value-card .value-icon svg {
+  width: 46px;
+  height: 46px;
+}

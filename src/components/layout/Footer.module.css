@@ -1,0 +1,13 @@
+/* El logo tiene letras azul marino: en el footer oscuro va sobre una placa blanca para que se lea. */
+.site-footer .footer-logo {
+  width: 140px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 18%);
+}
+
+/* Fila de contacto rápido + redes: si no cabe, pasa a la siguiente línea */
+.footer-socials.footer-socials {
+  flex-wrap: wrap;
+}

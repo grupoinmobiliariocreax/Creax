@@ -1,0 +1,200 @@
+/* Tarjeta de datos bajo la foto principal del proyecto (ubicación, estado, metraje y precio) en dorado.
+   Mismo degradado que las demás tarjetas doradas del sitio; textos oscuros para buen contraste.
+   Selector doble para prevalecer sobre globals.css. */
+.project-detail-facts.project-detail-facts {
+  background: linear-gradient(150deg, #d9b941, #f1dc98 52%, #cba42c);
+  box-shadow: 0 12px 28px rgb(122 92 10 / 28%);
+}
+
+.project-detail-facts.project-detail-facts > div {
+  border-color: rgb(107 29 18 / 18%);
+}
+
+.project-detail-facts.project-detail-facts span {
+  color: #6b1d12;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.project-detail-facts.project-detail-facts strong {
+  color: var(--navy);
+}
+
+.project-detail-facts.project-detail-facts small {
+  color: #3d3a2a;
+}
+
+/* Tarjeta un poco más alta y con letras más grandes */
+.project-detail-facts.project-detail-facts {
+  padding: 22px 10px;
+}
+
+.project-detail-facts.project-detail-facts > div {
+  gap: 6px;
+}
+
+.project-detail-facts.project-detail-facts span {
+  font-size: 12px;
+}
+
+.project-detail-facts.project-detail-facts strong {
+  font-size: clamp(16px, 1.6vw, 22px);
+}
+
+.project-detail-facts.project-detail-facts small {
+  font-size: 13px;
+}
+
+@media (max-width: 760px) {
+  .project-detail-facts.project-detail-facts {
+    padding: 14px 8px;
+  }
+
+  .project-detail-facts.project-detail-facts span {
+    font-size: 11px;
+  }
+
+  .project-detail-facts.project-detail-facts strong {
+    font-size: 16px;
+  }
+
+  .project-detail-facts.project-detail-facts small {
+    font-size: 12px;
+  }
+}
+
+/* Tarjeta un poco menos ancha (centrada bajo la foto) */
+@media (min-width: 761px) {
+  .project-detail-facts.project-detail-facts {
+    right: clamp(28px, 5.5vw, 110px);
+    left: clamp(28px, 5.5vw, 110px);
+  }
+}
+
+@media (max-width: 760px) {
+  .project-detail-facts.project-detail-facts {
+    margin-inline: 26px;
+  }
+}
+
+/* ===== Ficha del proyecto: características, nota de la empresa y acciones ===== */
+
+/* Etiqueta de estado ("Vigente") en la esquina de la tarjeta de resumen */
+.project-delivery-pill.project-delivery-pill--badge {
+  background: #e3ecfb;
+  color: #155eb8;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Características con iconos azules */
+.project-detail-copy .project-amenities {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 28px 0 0;
+  padding: 0 0 24px;
+  border-bottom: 1px solid #e2e7ef;
+  list-style: none;
+}
+
+.project-amenities li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #155eb8;
+  text-align: center;
+}
+
+.project-amenities svg {
+  width: clamp(46px, 4.4vw, 62px);
+  height: clamp(46px, 4.4vw, 62px);
+}
+
+.project-amenities span {
+  font-size: clamp(14px, 1.2vw, 17px);
+  font-weight: 600;
+}
+
+/* Nota de la empresa (CREAX) */
+.project-detail-copy .project-company-note {
+  margin-top: 24px;
+  padding: 16px 18px;
+  border: 1px solid #e2e7ef;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgb(15 31 54 / 5%);
+}
+
+.project-company-note strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--navy);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.project-company-note p {
+  margin: 0;
+  color: #4b5465;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+/* Botones y contacto */
+.project-detail-copy .project-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.project-detail-actions .project-detail-contact {
+  margin: 0;
+}
+
+.project-detail-brochure {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 18px;
+  border: 1.5px solid #155eb8;
+  box-shadow: 0 2px 8px rgb(21 94 184 / 8%);
+  border-radius: 8px;
+  background: #fff;
+  color: #155eb8;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 160ms ease;
+}
+
+.project-detail-brochure:hover {
+  background: #eef4fd;
+}
+
+.project-detail-brochure svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 560px) {
+  .project-detail-copy .project-amenities {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 20px;
+  }
+}
+
+/* Foto de la tarjeta de resumen más alta para que el edificio se vea mejor */
+.project-summary-card .project-detail-photo.project-detail-photo {
+  height: clamp(360px, 44vw, 580px);
+}
+
+@media (max-width: 760px) {
+  .project-summary-card .project-detail-photo.project-detail-photo {
+    height: clamp(380px, 110vw, 520px);
+  }
+}

@@ -1,0 +1,146 @@
+/* Tarjetas de proyectos del Home: 3 por fila, foto alargada y efecto azul al pasar el cursor.
+   Selectores dobles para prevalecer sobre las reglas de globals.css. */
+.projects-grid.projects-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 1280px;
+  gap: 24px;
+}
+
+/* Si la última fila queda con un solo proyecto, se centra. */
+.projects-grid.projects-grid > :last-child:nth-child(3n + 1) {
+  width: auto;
+  grid-column: 2;
+  justify-self: stretch;
+}
+
+.project-listing-card.project-listing-card {
+  position: relative;
+  border-radius: 16px;
+}
+
+/* Foto más alta (vertical), como en la referencia */
+.project-listing-card .project-listing-image.project-listing-image {
+  height: auto;
+  aspect-ratio: 6 / 7;
+}
+
+.project-listing-card .project-listing-image img {
+  object-position: center 35%;
+}
+
+/* Velo azul de toda la tarjeta (no bloquea los clics de los botones) */
+.project-listing-card.project-listing-card::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border-radius: inherit;
+  background: rgb(22 84 178 / 62%);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 260ms ease;
+}
+
+/* Texto "Ver proyecto" centrado sobre la foto */
+.project-listing-image .listing-hover-label {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  color: #fff;
+  font-size: clamp(24px, 2.4vw, 34px);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-shadow: 0 2px 14px rgb(0 0 0 / 35%);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 260ms ease, transform 260ms ease;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .project-listing-card.project-listing-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 36px rgb(15 44 89 / 22%);
+  }
+
+  .project-listing-card.project-listing-card:hover::after,
+  .project-listing-card.project-listing-card:focus-within::after {
+    opacity: 1;
+  }
+
+  .project-listing-card:hover .listing-hover-label,
+  .project-listing-card:focus-within .listing-hover-label {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-listing-card.project-listing-card::after,
+  .project-listing-image .listing-hover-label {
+    transition: none;
+  }
+}
+
+/* Tablet: 2 por fila */
+@media (max-width: 1024px) {
+  .projects-grid.projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .projects-grid.projects-grid > :last-child:nth-child(3n + 1) {
+    grid-column: auto;
+  }
+
+  .projects-grid.projects-grid > :last-child:nth-child(odd) {
+    width: calc(50% - 9px);
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+}
+
+/* Celular: 1 por fila */
+@media (max-width: 560px) {
+  .projects-grid.projects-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .projects-grid.projects-grid > :last-child:nth-child(odd) {
+    width: 100%;
+    grid-column: auto;
+  }
+
+  .project-listing-card .project-listing-image.project-listing-image {
+    aspect-ratio: 1 / 1;
+  }
+}
+
+/* Tarjeta dorada "Haz realidad tu próxima gran inversión": crece un poco al pasar el cursor
+   (el fondo azul de la sección se queda quieto). */
+.projects-promo .projects-banner.projects-banner {
+  transition:
+    transform 260ms ease,
+    box-shadow 260ms ease;
+}
+
+@media (hover: hover) {
+  .projects-promo .projects-banner.projects-banner:hover {
+    box-shadow: 0 24px 50px rgb(4 20 60 / 45%);
+    transform: scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projects-promo .projects-banner.projects-banner {
+    transition: none;
+  }
+
+  .projects-promo .projects-banner.projects-banner:hover {
+    transform: none;
+  }
+}
