@@ -1,0 +1,354 @@
+/* Tablero de disponibilidad por piso (entre la descripción y la nota de CREAX). */
+.availability-board {
+  margin: 18px 0 20px;
+}
+
+.availability-board-header {
+  margin-bottom: 14px;
+}
+
+.availability-board .availability-board-header h2 {
+  margin: 0 0 12px;
+  color: var(--navy);
+  font-size: clamp(16px, 1.6vw, 20px);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.availability-board-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.availability-board-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.availability-board-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.availability-board-chip i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.availability-board-chip--available {
+  background: #e7f6ea;
+  color: #1f6b34;
+}
+
+.availability-board-chip--available i {
+  background: #2fa84f;
+}
+
+.availability-board-chip--sold {
+  background: #fdeceb;
+  color: #8f2a22;
+}
+
+.availability-board-chip--sold i {
+  background: #e0453a;
+}
+
+.availability-board-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border: 1px solid #d5dbe5;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--navy);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.availability-board-filter svg {
+  width: 16px;
+  height: 16px;
+}
+
+.availability-board-filter:hover,
+.availability-board-filter[aria-pressed="true"] {
+  border-color: #2fa84f;
+  background: #f1faf3;
+}
+
+.availability-board-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.availability-board-row {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  align-items: center;
+  gap: 10px;
+}
+
+.availability-board-row h3 {
+  margin: 0;
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.availability-board-row ul {
+  display: flex;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Dos unidades ocupan media fila cada una, tres un tercio; una sola, media fila. */
+.availability-board-cell {
+  display: flex;
+  flex: 1 1 0;
+  max-width: calc(50% - 3.5px);
+  min-width: 0;
+}
+
+.availability-board-unit {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+}
+
+.availability-board-unit--sold {
+  background: #eef0f4;
+  color: #4b5568;
+}
+
+.availability-board-unit--available {
+  border-color: #8fd3a0;
+  background: #e9f7ec;
+  color: var(--navy);
+}
+
+.availability-board-unit-name {
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+/* Unidades disponibles con plano: se pueden pulsar para ir al plano del piso. */
+.availability-board-unit--link {
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+.availability-board-unit--link:hover,
+.availability-board-unit--link:focus-visible {
+  border-color: #2fa84f;
+  box-shadow: 0 4px 12px rgb(47 168 79 / 22%);
+  outline: none;
+  transform: translateY(-1px);
+}
+
+.availability-board-unit--neutral {
+  border-color: #e3d9b8;
+  background: #faf6ea;
+  color: var(--navy);
+}
+
+.availability-board-unit--neutral .availability-board-unit-status {
+  background: #f1e6c4;
+  color: #8a6a12;
+}
+
+.availability-board-unit--available .availability-board-unit-name {
+  font-weight: 700;
+}
+
+.availability-board-unit-status {
+  flex: 0 0 auto;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.availability-board-unit--available .availability-board-unit-status {
+  background: #d3f0da;
+  color: #1f7a3a;
+}
+
+.availability-board-unit--sold .availability-board-unit-status {
+  background: #fbe3e1;
+  color: #c2362b;
+}
+
+@media (max-width: 640px) {
+  .availability-board-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .availability-board-row ul {
+    flex-wrap: wrap;
+  }
+
+  .availability-board-cell {
+    flex-basis: calc(50% - 3.5px);
+  }
+
+  .availability-board-unit-name {
+    font-size: 12px;
+  }
+}
+
+/* Metraje (m²) sin negrita, también en las unidades disponibles. */
+.availability-board-unit-area {
+  font-weight: 400;
+}
+
+/* ===== Versión compacta (4 o más unidades por piso, p. ej. Aura Signature) =====
+   Recuadros más chicos y sobrios: fondo blanco, filete de color a la izquierda,
+   número arriba, metraje debajo y el estado como un punto de color. */
+.availability-board--compact .availability-board-rows {
+  gap: 5px;
+}
+
+.availability-board--compact .availability-board-row {
+  grid-template-columns: 58px 1fr;
+  gap: 8px;
+}
+
+.availability-board--compact .availability-board-row h3 {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.availability-board--compact .availability-board-row ul {
+  gap: 5px;
+}
+
+.availability-board--compact .availability-board-cell {
+  max-width: calc(25% - 3.75px);
+}
+
+.availability-board--compact .availability-board-unit {
+  position: relative;
+  padding: 5px 8px 5px 10px;
+  border: 1px solid #dfe4ec;
+  border-left-width: 3px;
+  border-radius: 4px;
+  background: #fff;
+  color: var(--navy);
+}
+
+.availability-board--compact .availability-board-unit--available {
+  border-left-color: #2fa84f;
+}
+
+.availability-board--compact .availability-board-unit--sold {
+  border-left-color: #c9ced8;
+  background: #f6f7f9;
+  color: #8a93a3;
+}
+
+.availability-board--compact .availability-board-unit--neutral {
+  border-left-color: #c9a22a;
+}
+
+.availability-board--compact .availability-board-unit-name {
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.availability-board--compact .availability-board-unit-sep {
+  display: none;
+}
+
+.availability-board--compact .availability-board-unit-area {
+  color: #6b7486;
+  font-size: 10.5px;
+  font-weight: 400;
+}
+
+.availability-board--compact .availability-board-unit--sold .availability-board-unit-area {
+  color: #9aa2b0;
+}
+
+/* Estado: solo un punto de color; el texto queda para lectores de pantalla. */
+.availability-board--compact .availability-board-unit-status,
+.availability-board--compact .availability-board-unit--available .availability-board-unit-status,
+.availability-board--compact .availability-board-unit--sold .availability-board-unit-status,
+.availability-board--compact .availability-board-unit--neutral .availability-board-unit-status {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #2fa84f;
+  color: transparent;
+  font-size: 0;
+}
+
+.availability-board--compact .availability-board-unit--sold .availability-board-unit-status {
+  background: #e0453a;
+}
+
+.availability-board--compact .availability-board-unit--neutral .availability-board-unit-status {
+  background: #c9a22a;
+}
+
+@media (max-width: 640px) {
+  .availability-board--compact .availability-board-cell {
+    flex-basis: calc(25% - 3.75px);
+  }
+
+  .availability-board--compact .availability-board-row ul {
+    flex-wrap: nowrap;
+  }
+
+  .availability-board--compact .availability-board-unit {
+    padding: 4px 5px 4px 7px;
+  }
+
+  .availability-board--compact .availability-board-unit-status {
+    display: none;
+  }
+}
+
+/* Compacta: los disponibles con fondo y sombra verde. */
+.availability-board--compact .availability-board-unit.availability-board-unit--available {
+  border-color: #9fd8ad;
+  border-left-color: #2fa84f;
+  background: #e9f7ec;
+  box-shadow: 0 2px 6px rgb(47 168 79 / 18%);
+}

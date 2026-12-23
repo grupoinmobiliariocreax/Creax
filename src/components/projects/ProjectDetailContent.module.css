@@ -87,14 +87,29 @@
   text-transform: uppercase;
 }
 
+/* Columna izquierda: tarjeta de resumen y, debajo, chips y características. */
+.project-detail-aside {
+  min-width: 0;
+}
+
+.project-detail-features {
+  margin-top: 26px;
+}
+
+/* Botón "Descargar brochure" bajo las características (Agua, Ascensor...). */
+.project-detail-features .project-detail-brochure--features {
+  display: flex;
+  width: fit-content;
+  margin: 26px auto 0;
+}
+
 /* Características con iconos azules */
-.project-detail-copy .project-amenities {
+.project-detail-features .project-amenities {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
   margin: 28px 0 0;
-  padding: 0 0 24px;
-  border-bottom: 1px solid #e2e7ef;
+  padding: 0;
   list-style: none;
 }
 
@@ -182,7 +197,7 @@
 }
 
 @media (max-width: 560px) {
-  .project-detail-copy .project-amenities {
+  .project-detail-features .project-amenities {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: 20px;
   }
@@ -197,4 +212,71 @@
   .project-summary-card .project-detail-photo.project-detail-photo {
     height: clamp(380px, 110vw, 520px);
   }
+}
+
+/* ===== Fondo de la ficha: imagen principal del proyecto, fija, con velo translúcido moderno ===== */
+/* La portada queda por encima (la tarjeta dorada de datos sobresale hacia el fondo). */
+.project-detail-page .project-detail-hero.project-detail-hero {
+  z-index: 2;
+  margin-bottom: 0;
+}
+
+.project-detail-page.project-detail-page {
+  background: transparent;
+}
+
+.project-backdrop {
+  position: relative;
+  isolation: isolate;
+  padding-top: 34px;
+}
+
+.project-backdrop-media {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: clip;
+  background: #e6edf8;
+}
+
+/* La imagen se queda fija en pantalla (sticky) mientras se baja; algo desenfocada para dar profundidad. */
+.project-backdrop-image {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  background-position: center 40%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  filter: blur(2px) saturate(1.1);
+  transform: scale(1.04);
+}
+
+/* Velo translúcido tipo vidrio: claro con brillos azules y dorados suaves. */
+.project-backdrop-media::after {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 0% 0%, rgb(16 75 180 / 14%), transparent 70%),
+    radial-gradient(ellipse 50% 35% at 100% 60%, rgb(212 175 55 / 12%), transparent 70%),
+    linear-gradient(180deg, rgb(244 247 252 / 74%), rgb(236 242 251 / 82%));
+  content: "";
+}
+
+/* Tarjetas sobre el fondo: blancas con un leve efecto de vidrio. */
+.project-backdrop .project-summary-card.project-summary-card,
+.project-backdrop .project-company-note.project-company-note {
+  background: rgb(255 255 255 / 88%);
+  backdrop-filter: blur(8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-backdrop-image {
+    transform: none;
+  }
+}
+
+/* Velo blanco transparente sobre la foto de fondo (en lugar del celeste). */
+.project-backdrop .project-backdrop-media::after {
+  background: rgb(255 255 255 / 84%);
 }

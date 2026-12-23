@@ -1,118 +1,196 @@
+/* Promoción iPhone 17 Pro Max: tarjeta azul con texto a la izquierda y la imagen (edificios + iPhone) a la derecha,
+   que sobresale por encima de la tarjeta. */
 .project-promotion-section {
-  display: flex;
+  position: relative;
+  display: grid;
   max-width: var(--content-max);
-  min-height: 200px;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
-  gap: 30px;
-  margin: 0 auto 34px;
-  padding: clamp(24px, 4vw, 40px);
-  border-radius: 18px;
-  background: linear-gradient(110deg, #073e9e 0%, #061f59 100%);
-  box-shadow: 0 12px 24px rgb(8 29 76 / 18%);
+  gap: 24px;
+  margin: 110px auto 40px;
+  padding: clamp(28px, 4vw, 54px) clamp(24px, 4.5vw, 64px);
+  border-radius: 26px;
+  background: radial-gradient(120% 140% at 0% 0%, #0b4bb3 0%, #08338a 45%, #061f59 100%);
+  box-shadow: 0 22px 44px rgb(8 29 76 / 26%);
   color: #fff;
 }
 
 .project-promotion-copy {
-  max-width: 650px;
+  position: relative;
+  z-index: 1;
+  max-width: 620px;
 }
 
 .project-promotion-label {
   display: inline-flex;
-  min-width: min(100%, 390px);
   align-items: center;
-  gap: 7px;
-  padding: 5px 10px;
-  border: 1px solid rgb(212 175 55 / 35%);
-  border-radius: 18px;
-  background: rgb(255 255 255 / 10%);
-  color: #d4af37;
-  font-size: 9px;
-  font-weight: 800;
+  gap: 9px;
+  padding: 9px 18px;
+  border: 1px solid rgb(244 201 76 / 45%);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 6%);
+  color: #f4c94c;
+  font-size: 13px;
+  font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
 .project-promotion-label svg {
-  width: 12px;
-  height: 12px;
-  flex: 0 0 auto;
-}
-
-.project-promotion-copy h2 {
-  margin: 12px 0 7px;
-  font-size: clamp(24px, 3.2vw, 34px);
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 1.12;
-}
-
-.project-promotion-copy p {
-  max-width: 570px;
-  margin: 0;
-  color: rgb(255 255 255 / 82%);
-  font-size: 12px;
-  line-height: 1.5;
-}
-
-.project-promotion-link {
-  display: inline-flex;
-  min-height: 44px;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 0 16px;
-  border-radius: 9px;
-  background: rgb(255 255 255 / 14%);
-  color: #fff;
-  font-size: 11px;
-  font-weight: 800;
-  transition: background 160ms ease, transform 160ms ease;
-}
-
-.project-promotion-link:hover {
-  transform: translateY(-2px);
-  background: rgb(255 255 255 / 22%);
-}
-
-.project-promotion-link svg {
   width: 16px;
   height: 16px;
+}
+
+.project-promotion-section .project-promotion-copy h2 {
+  margin: 20px 0 0;
+  color: #fff;
+  font-size: clamp(32px, 3.6vw, 50px) !important;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+.project-promotion-copy h2 em {
+  color: #f4c94c;
+  font-style: normal;
+}
+
+.project-promotion-section .project-promotion-text {
+  margin: 18px 0 0;
+  color: rgb(255 255 255 / 86%);
+  font-size: clamp(15px, 1.25vw, 18px) !important;
+  line-height: 1.6;
+}
+
+.project-promotion-text strong {
+  color: #fff;
+  font-weight: 700;
+}
+
+.project-promotion-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-promotion-chips li {
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 10%);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.project-promotion-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.project-promotion-button {
+  display: inline-flex;
+  min-height: 54px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 26px;
+  border: 1px solid rgb(255 255 255 / 40%);
+  border-radius: 14px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+}
+
+.project-promotion-button:hover {
+  background: rgb(255 255 255 / 10%);
+  transform: translateY(-2px);
+}
+
+.project-promotion-button.project-promotion-button--primary {
+  border-color: #f4c94c;
+  background: #f4c94c;
+  color: #0c1e40;
+  box-shadow: 0 12px 26px rgb(244 201 76 / 35%);
+}
+
+.project-promotion-button.project-promotion-button--primary:hover {
+  background: #ffd75e;
+}
+
+.project-promotion-button svg {
+  width: 20px;
+  height: 20px;
   flex: 0 0 auto;
 }
 
-@media (max-width: 760px) {
+/* Imagen: pegada al borde inferior de la tarjeta y sobresaliendo por arriba. */
+.project-promotion-visual {
+  position: relative;
+  align-self: end;
+  height: 100%;
+  min-height: 320px;
+}
+
+.project-promotion-visual img {
+  position: absolute;
+  right: 0;
+  bottom: calc(-1 * clamp(28px, 4vw, 54px));
+  width: auto;
+  height: calc(100% + clamp(28px, 4vw, 54px) + 110px);
+  max-width: none;
+  filter: drop-shadow(0 18px 30px rgb(0 0 0 / 35%));
+}
+
+@media (max-width: 900px) {
   .project-promotion-section {
+    grid-template-columns: 1fr;
+    margin-top: 40px;
+    padding-bottom: 0;
+  }
+
+  .project-promotion-visual {
     min-height: 0;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 18px;
-    margin-inline: 20px;
-    padding: 24px;
-    border-radius: 14px;
+    height: auto;
+  }
+
+  .project-promotion-visual img {
+    position: static;
+    display: block;
+    width: min(100%, 460px);
+    height: auto;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .project-promotion-section {
+    border-radius: 20px;
   }
 
   .project-promotion-label {
-    min-width: 0;
+    font-size: 11px;
+  }
+
+  .project-promotion-button {
+    width: 100%;
+    justify-content: center;
   }
 }
 
-@media (max-width: 420px) {
-  .project-promotion-section {
-    margin-inline: 14px;
-    padding: 20px;
-  }
-
-  .project-promotion-copy h2 {
-    font-size: 25px;
-  }
+/* Ancho como en el modelo: con márgenes a los lados. */
+.project-promotion-section.project-promotion-section {
+  width: min(100% - 48px, 1320px);
+  max-width: none;
 }
 
-/* Etiqueta "Solo por fin de año" ajustada al ancho de su texto */
-.project-promotion-copy .project-promotion-label.project-promotion-label {
-  width: fit-content;
-  min-width: 0;
-  max-width: 100%;
-  padding: 6px 14px;
+@media (max-width: 560px) {
+  .project-promotion-section.project-promotion-section {
+    width: calc(100% - 28px);
+  }
 }

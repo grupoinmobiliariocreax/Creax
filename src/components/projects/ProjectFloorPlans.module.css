@@ -1,0 +1,84 @@
+/* Planos por nivel (Eterna Primavera). Se apoya en los estilos de ProjectUnitSelector. */
+.floor-plans-controls {
+  flex-wrap: wrap;
+}
+
+.floor-plans-levels {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.project-unit-selector-unit.floor-plans-level--wide {
+  width: auto;
+  padding: 0 14px;
+  border-radius: 18px;
+}
+
+/* Los planos son 16:10 y traen su propia leyenda: se muestran completos y más grandes. */
+.project-unit-selector-plan.floor-plans-image {
+  height: auto;
+  aspect-ratio: 16 / 10;
+  background: #faf9f5;
+}
+
+/* Planos 16:9 (Yurimaguas River). */
+.project-unit-selector-plan.floor-plans-image.floor-plans-image--wide {
+  aspect-ratio: 16 / 9;
+  background: #f2f1ed;
+}
+
+.project-unit-selector-plan.floor-plans-image img {
+  padding: 0;
+}
+
+/* Tarjeta con el logo de CREAX: tapa el título que trae cada plano (arriba a la izquierda). */
+.floor-plans-brand {
+  position: absolute;
+  top: 3.5%;
+  left: 2.5%;
+  z-index: 1;
+  display: block;
+  width: 27%;
+  height: 12.5%;
+  padding: 1.2% 1.6%;
+  border: 1px solid #e8ebf2;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgb(23 39 66 / 12%);
+}
+
+.floor-plans-brand-logo {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.project-unit-selector-plan.floor-plans-image .floor-plans-brand img {
+  object-fit: contain;
+  padding: 0;
+}
+
+@media (max-width: 560px) {
+  .floor-plans-brand {
+    border-radius: 6px;
+  }
+}
+
+/* Velo oscuro sobre los departamentos no elegidos; el elegido queda limpio. */
+.floor-plans-unit-shade {
+  position: absolute;
+  z-index: 1;
+  background: rgb(0 0 0 / 55%);
+  pointer-events: none;
+  transition: background 220ms ease;
+}
+
+.floor-plans-unit-shade.floor-plans-unit-shade--active {
+  background: transparent;
+}
+
+/* Margen al bajar desde el tablero de disponibilidad (deja ver el título bajo el menú). */
+.floor-plans-section {
+  scroll-margin-top: 90px;
+}

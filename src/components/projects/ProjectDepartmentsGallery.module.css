@@ -272,3 +272,178 @@
     left: 16px;
   }
 }
+
+/* Recorrido virtual 3D (HTML) en lugar de la galería de fotos. */
+.project-departments-tour {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 420px;
+  max-height: 760px;
+  overflow: hidden;
+  border: 1px solid #e7e1d4;
+  border-radius: 18px;
+  background: #cfdde4;
+  box-shadow: 0 12px 28px rgb(23 39 66 / 14%);
+}
+
+.project-departments-tour iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.project-departments-tour-open {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 2;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: rgb(12 30 64 / 72%);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  backdrop-filter: blur(10px);
+  transition: background 200ms ease;
+}
+
+.project-departments-tour-open:hover {
+  background: #c9a227;
+}
+
+@media (max-width: 760px) {
+  .project-departments-tour {
+    aspect-ratio: 3 / 4;
+    min-height: 0;
+    border-radius: 14px;
+  }
+}
+
+/* Vista del recorrido más chica y centrada; se abre con el botón "Recorrido Virtual". */
+.project-departments-tour {
+  max-width: 980px;
+  min-height: 0;
+  max-height: 560px;
+  margin: 0 auto;
+}
+
+.project-departments-tour-cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  border: 0;
+  background: #0c1e40 center / cover no-repeat;
+  cursor: pointer;
+}
+
+.project-departments-tour-cover::before {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(12 30 64 / 25%) 0%, rgb(12 30 64 / 65%) 100%);
+  content: "";
+  transition: background 250ms ease;
+}
+
+.project-departments-tour-cover:hover::before {
+  background: linear-gradient(180deg, rgb(12 30 64 / 15%) 0%, rgb(12 30 64 / 55%) 100%);
+}
+
+.project-departments-tour-cta,
+.project-departments-tour-hint {
+  position: relative;
+}
+
+.project-departments-tour-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px;
+  border-radius: 999px;
+  background: #c9a227;
+  color: #0c1e40;
+  font-size: 18px;
+  font-weight: 600;
+  box-shadow: 0 14px 30px rgb(0 0 0 / 30%);
+  transition: transform 220ms ease, background 220ms ease;
+}
+
+.project-departments-tour-cover:hover .project-departments-tour-cta {
+  background: #e2c15a;
+  transform: scale(1.05);
+}
+
+.project-departments-tour-cta svg {
+  width: 20px;
+  height: 20px;
+}
+
+.project-departments-tour-hint {
+  color: #fff;
+  font-size: 15px;
+  text-shadow: 0 2px 8px rgb(0 0 0 / 45%);
+}
+
+.project-departments-tour-close {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  z-index: 2;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 88%);
+  color: #0c1e40;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgb(12 30 64 / 20%);
+}
+
+.project-departments-tour-close:hover {
+  background: #fff;
+}
+
+@media (max-width: 760px) {
+  .project-departments-tour {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* "Cerrar recorrido" arriba al centro, para no tapar la barra de botones del recorrido. */
+.project-departments-tour .project-departments-tour-close {
+  top: 14px;
+  bottom: auto;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+@media (max-width: 560px) {
+  .project-departments-tour .project-departments-tour-close {
+    top: 10px;
+    padding: 7px 13px;
+    font-size: 13px;
+  }
+}
+
+/* "Cerrar recorrido" en el costado izquierdo, centrado en vertical. */
+.project-departments-tour .project-departments-tour-close {
+  top: 50%;
+  bottom: auto;
+  left: 14px;
+  transform: translateY(-50%);
+}
+
+@media (max-width: 560px) {
+  .project-departments-tour .project-departments-tour-close {
+    top: 50%;
+    left: 10px;
+  }
+}

@@ -18,8 +18,22 @@ export interface CustomerServiceChannel {
 
 export const customerServiceEmail = "grupoinmobiliariocreax@gmail.com";
 
-// Agrega aquí el número con código de país y sin símbolos, por ejemplo "51999999999".
-export const customerServiceWhatsAppNumber = "";
+/** Número único de WhatsApp de CREAX (51 = Perú, sin símbolos). Todos los botones de WhatsApp usan este. */
+export const creaxWhatsAppNumber = "51998459593";
+
+/** Enlace de WhatsApp a CREAX con un mensaje listo. */
+export function creaxWhatsAppLink(message?: string) {
+  return `https://wa.me/${creaxWhatsAppNumber}${message ? `?text=${encodeURIComponent(message)}` : ""}`;
+}
+
+/** WhatsApp de ventas que se muestra bajo la disponibilidad de cada proyecto. */
+export const salesWhatsApp = {
+  number: creaxWhatsAppNumber,
+  display: "998459593",
+  manager: "Moisés Ramos Salazar",
+};
+
+export const customerServiceWhatsAppNumber = creaxWhatsAppNumber;
 
 export const customerServiceChannels: CustomerServiceChannel[] = [
   {

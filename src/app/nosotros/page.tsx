@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import AboutContent from "@/components/nosotros/AboutContent";
+import AboutBackdrop from "@/components/nosotros/AboutBackdrop";
 import ServicesSection from "@/components/nosotros/ServicesSection";
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
@@ -16,8 +17,10 @@ export default function NosotrosPage() {
     <div className="site-frame">
       <LocalizedTitle es="Nosotros | CREAX Grupo Inmobiliario" en="About Us | CREAX Real Estate Group" />
       <Navbar activeItem="Nosotros" />
-      <AboutContent />
-      <ServicesSection />
+      <AboutBackdrop>
+        <AboutContent />
+        <ServicesSection />
+      </AboutBackdrop>
       <Footer />
     </div>
   );

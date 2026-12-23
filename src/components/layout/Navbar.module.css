@@ -121,3 +121,328 @@
     display: none;
   }
 }
+
+/* ===================== Barra de navegación moderna ===================== */
+
+/* Barra de vidrio: blanca translúcida con desenfoque, fija arriba al hacer scroll,
+   con un filete dorado-azul superior y una línea inferior muy fina. */
+.navbar.navbar:not(.navbar--overlay) {
+  position: sticky;
+  z-index: 50;
+  top: 0;
+}
+
+.navbar.navbar:not(.navbar--overlay),
+.navbar.navbar--overlay.navbar--solid {
+  border-bottom: 1px solid rgb(15 44 89 / 8%);
+  background: rgb(255 255 255 / 86%);
+  box-shadow: 0 6px 24px rgb(15 44 89 / 8%);
+  backdrop-filter: blur(16px) saturate(1.4);
+}
+
+.navbar.navbar::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--navy), #1565c0 40%, var(--gold) 75%, #f1dc98);
+  content: "";
+}
+
+.navbar.navbar {
+  min-height: 76px;
+  padding-top: 11px;
+}
+
+/* Logo un poco más grande y con un leve zoom al pasar el cursor. */
+.navbar .navbar-brand.navbar-brand {
+  width: 124px;
+  transition: transform 200ms ease;
+}
+
+.navbar .navbar-brand.navbar-brand:hover {
+  transform: scale(1.03);
+}
+
+/* Escritorio: enlaces agrupados en una cápsula; el activo resaltado en azul. */
+@media (min-width: 901px) {
+  .navbar .navbar-links.navbar-links {
+    gap: 2px;
+    padding: 5px;
+    border: 1px solid rgb(15 44 89 / 7%);
+    border-radius: 999px;
+    background: rgb(241 245 251 / 85%);
+    box-shadow: inset 0 1px 2px rgb(15 44 89 / 5%);
+  }
+
+  .navbar .navbar-link.navbar-link {
+    min-height: 38px;
+    padding: 0 18px;
+    border-radius: 999px;
+    color: #3d4659;
+    font-size: 14.5px;
+    text-shadow: none;
+    transition:
+      background 200ms ease,
+      color 200ms ease,
+      box-shadow 200ms ease;
+  }
+
+  .navbar .navbar-link.navbar-link:hover {
+    background: #fff;
+    box-shadow: 0 2px 8px rgb(15 44 89 / 10%);
+    color: var(--navy);
+  }
+
+  .navbar .navbar-link.navbar-link--active,
+  .navbar .navbar-link.navbar-link--active:hover {
+    background: var(--navy);
+    box-shadow: 0 4px 12px rgb(15 44 89 / 28%);
+    color: #fff;
+  }
+
+  .navbar .navbar-link .navbar-chevron {
+    width: 6px;
+    height: 6px;
+  }
+}
+
+/* Selector de idioma: cápsula clara con borde fino, sin doble anillo. */
+.navbar .language-switcher.language-switcher {
+  height: 38px;
+  padding: 0 14px 0 12px;
+  border: 1px solid rgb(15 44 89 / 14%);
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(15 44 89 / 8%);
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.navbar .language-switcher.language-switcher svg {
+  color: #1565c0;
+}
+
+.navbar .language-switcher.language-switcher:hover {
+  border-color: var(--navy);
+  background: #f4f7fc;
+}
+
+/* Teléfono: icono dentro de un círculo azul que pasa a dorado al pasar el cursor. */
+.navbar .navbar-contact .navbar-contact-icon.navbar-contact-icon {
+  width: 40px;
+  height: 40px;
+  padding: 10px;
+  border-radius: 50%;
+  background: var(--navy);
+  box-shadow: 0 4px 12px rgb(15 44 89 / 25%);
+  color: #fff;
+  transition:
+    background 200ms ease,
+    transform 200ms ease;
+}
+
+.navbar .navbar-contact:hover .navbar-contact-icon.navbar-contact-icon {
+  background: var(--gold);
+  color: #fff;
+  transform: rotate(-12deg);
+}
+
+.navbar .navbar-contact-text.navbar-contact-text strong {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.navbar .navbar-contact-text.navbar-contact-text small {
+  font-size: 11.5px;
+  font-weight: 400;
+}
+
+/* Home sobre el video (barra transparente): la cápsula de enlaces en vidrio. */
+.navbar--overlay:not(.navbar--solid) .navbar-links.navbar-links {
+  border-color: rgb(255 255 255 / 50%);
+  background: rgb(255 255 255 / 72%);
+  backdrop-filter: blur(12px);
+}
+
+/* Celular / tablet: botón de menú y menú desplegable más pulidos. */
+@media (max-width: 900px) {
+  .navbar .navbar-toggle.navbar-toggle {
+    border: 1px solid rgb(15 44 89 / 14%);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgb(15 44 89 / 8%);
+  }
+
+  .navbar .navbar-links.navbar-links {
+    border-radius: 0 0 18px 18px;
+    background: rgb(255 255 255 / 96%);
+    backdrop-filter: blur(16px);
+  }
+
+  .navbar .navbar-link.navbar-link--active {
+    color: var(--navy);
+    font-weight: 600 !important;
+  }
+
+  .navbar .navbar-contact .navbar-contact-icon.navbar-contact-icon {
+    width: 34px;
+    height: 34px;
+    padding: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar .navbar-brand.navbar-brand,
+  .navbar .navbar-link.navbar-link,
+  .navbar .navbar-contact .navbar-contact-icon.navbar-contact-icon {
+    transition: none;
+  }
+}
+
+/* ===== Barra en vidrio oscuro translúcido (como la cápsula de redes sociales) ===== */
+.navbar.navbar:not(.navbar--overlay),
+.navbar.navbar--overlay.navbar--overlay {
+  border-bottom: 1px solid rgb(255 255 255 / 14%);
+  background: rgb(12 30 64 / 60%);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+  backdrop-filter: blur(16px) saturate(1.3);
+}
+
+/* Logo con un halo claro para que se lea sobre el vidrio oscuro. */
+.navbar .navbar-brand.navbar-brand img {
+  filter: drop-shadow(0 0 1px rgb(255 255 255 / 95%)) drop-shadow(0 0 6px rgb(255 255 255 / 55%));
+}
+
+/* Sin el brillo blanco de texto que usaba la barra transparente del Home. */
+.navbar--overlay:not(.navbar--solid) .navbar-link.navbar-link,
+.navbar--overlay:not(.navbar--solid) .navbar-contact-text.navbar-contact-text {
+  text-shadow: none;
+}
+
+@media (min-width: 901px) {
+  .navbar .navbar-links.navbar-links,
+  .navbar--overlay:not(.navbar--solid) .navbar-links.navbar-links {
+    border: 1px solid rgb(255 255 255 / 18%);
+    background: rgb(255 255 255 / 8%);
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  .navbar .navbar-link.navbar-link {
+    color: rgb(255 255 255 / 90%);
+  }
+
+  .navbar .navbar-link.navbar-link:hover {
+    background: rgb(255 255 255 / 16%);
+    box-shadow: none;
+    color: #fff;
+  }
+
+  .navbar .navbar-link.navbar-link--active,
+  .navbar .navbar-link.navbar-link--active:hover {
+    background: #fff;
+    box-shadow: 0 4px 12px rgb(0 0 0 / 20%);
+    color: var(--navy);
+  }
+}
+
+/* Idioma: cápsula de vidrio con letra blanca. */
+.navbar .language-switcher.language-switcher {
+  border-color: rgb(255 255 255 / 28%);
+  background: rgb(255 255 255 / 10%);
+  box-shadow: none;
+  color: #fff;
+}
+
+.navbar .language-switcher.language-switcher svg {
+  color: #f1dc98;
+}
+
+.navbar .language-switcher.language-switcher:hover {
+  border-color: rgb(255 255 255 / 55%);
+  background: rgb(255 255 255 / 18%);
+}
+
+/* Teléfono: círculo de vidrio y textos en blanco. */
+.navbar .navbar-contact .navbar-contact-icon.navbar-contact-icon {
+  border: 1px solid rgb(255 255 255 / 28%);
+  background: rgb(255 255 255 / 12%);
+  box-shadow: none;
+}
+
+.navbar .navbar-contact-text.navbar-contact-text strong {
+  color: #fff;
+}
+
+.navbar .navbar-contact-text.navbar-contact-text small {
+  color: rgb(255 255 255 / 75%);
+}
+
+/* Celular: botón de menú y menú desplegable también en vidrio oscuro. */
+@media (max-width: 900px) {
+  .navbar .navbar-toggle.navbar-toggle {
+    border-color: rgb(255 255 255 / 28%);
+    background: rgb(255 255 255 / 10%);
+    box-shadow: none;
+  }
+
+  .navbar .navbar-toggle.navbar-toggle span {
+    background: #fff;
+  }
+
+  .navbar .navbar-links.navbar-links {
+    border-top-color: rgb(255 255 255 / 12%);
+    background: rgb(12 30 64 / 88%);
+  }
+
+  .navbar .navbar-link.navbar-link {
+    border-bottom-color: rgb(255 255 255 / 10%);
+    color: rgb(255 255 255 / 90%);
+  }
+
+  .navbar .navbar-link.navbar-link--active {
+    color: #f1dc98;
+  }
+}
+
+/* Celular: todo cabe en una fila (logo · idioma · teléfono · menú) sin encimarse. */
+@media (max-width: 560px) {
+  .navbar.navbar {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 8px;
+    padding-inline: 12px;
+  }
+
+  .navbar .navbar-brand.navbar-brand {
+    width: 92px;
+    min-width: 0;
+  }
+
+  .navbar .navbar-brand.navbar-brand img {
+    width: 100%;
+    height: auto;
+  }
+
+  .navbar .navbar-actions.navbar-actions {
+    order: 2;
+    gap: 6px;
+  }
+
+  .navbar .navbar-toggle.navbar-toggle {
+    order: 3;
+  }
+
+  /* Solo el icono del teléfono (sigue llamando al tocarlo). */
+  .navbar .navbar-contact .navbar-contact-text.navbar-contact-text {
+    display: none;
+  }
+
+  .navbar .navbar-contact.navbar-contact {
+    padding: 0;
+  }
+
+  .navbar-actions .navbar-contact-icon.navbar-contact-icon {
+    display: grid;
+  }
+}

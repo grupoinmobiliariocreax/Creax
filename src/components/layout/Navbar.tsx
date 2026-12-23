@@ -92,7 +92,7 @@ export default function Navbar({ activeItem = "Home", overlay = false }: NavbarP
         <LanguageSwitcher />
         <a
           className="navbar-contact"
-          href="tel:+51975020601"
+          href="tel:+51998459593"
           aria-label={t("Llamar a CREAX al 975 020 601", "Call CREAX at 975 020 601")}
         >
           <svg className="navbar-contact-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -102,7 +102,7 @@ export default function Navbar({ activeItem = "Home", overlay = false }: NavbarP
             />
           </svg>
           <span className="navbar-contact-text">
-            <strong>916 913 623</strong>
+            <strong>998 459 593</strong>
             <small>{t("Lun a Vie: 9:00 a 18:00", "Mon to Fri: 9:00 to 18:00")}</small>
           </span>
         </a>

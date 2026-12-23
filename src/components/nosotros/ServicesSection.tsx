@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
 import { companyValues, companyValuesEn, completedProjects, completedProjectsEn } from "@/data/services";
+import { creaxWhatsAppLink } from "@/data/customerService";
 import { useLocalized, useT } from "@/i18n/LanguageProvider";
 import "./ServicesSection.module.css";
 
@@ -134,7 +135,12 @@ export default function ServicesSection() {
             )}
           </p>
         </div>
-        <a className="investment-button" href="#contacto">
+        <a
+          className="investment-button"
+          href={creaxWhatsAppLink(t("Hola, quiero información para invertir con CREAX", "Hello, I would like information about investing with CREAX"))}
+          target="_blank"
+          rel="noreferrer"
+        >
           <ContactIcon />
           {t("Contactar por WhatsApp", "Contact via WhatsApp")}
         </a>

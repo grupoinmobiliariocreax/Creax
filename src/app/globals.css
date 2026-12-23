@@ -24,7 +24,8 @@ body {
   margin: 0;
   background: #f3f5fa;
   color: var(--ink);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-poppins), Arial, Helvetica, sans-serif;
+  font-weight: 400;
 }
 
 a {
@@ -3411,4 +3412,155 @@ li {
     margin: 0 14px;
     border-radius: 12px;
   }
+}
+
+/* ===== Tipografía del sitio (Poppins) =====
+   H1: 700 · H2 y H3: 600 · Textos, párrafos y secundarios: 400
+   Botones: 600 · Menús de navegación: 500.
+   Con !important para que prevalezca sobre los pesos sueltos de cada sección. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+li,
+small,
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-poppins), Arial, sans-serif !important;
+}
+
+h1 {
+  font-weight: 700 !important;
+}
+
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 600 !important;
+}
+
+p,
+small {
+  font-weight: 400 !important;
+}
+
+button,
+a[class*="button"],
+a[class*="btn"],
+.navbar-contact,
+.project-detail-contact,
+.project-detail-brochure {
+  font-weight: 600 !important;
+}
+
+.navbar-link,
+.navbar-links a,
+.footer-main nav a,
+.site-footer nav a {
+  font-weight: 500 !important;
+}
+
+/* ===== Tamaños unificados en todo el sitio =====
+   Títulos de sección (H2): como "Tu futuro comienza aquí." (26–36 px).
+   Párrafos: como "Grupo Inmobiliario" (16–20 px, Poppins 400). */
+h2 {
+  font-size: clamp(26px, 2.7vw, 36px) !important;
+  letter-spacing: -0.01em !important;
+  line-height: 1.12 !important;
+}
+
+/* Nombre del proyecto en la tarjeta de resumen: no es título de sección. */
+.project-summary-heading h2 {
+  font-size: clamp(18px, 1.6vw, 22px) !important;
+}
+
+p {
+  font-size: clamp(16px, 1.45vw, 20px) !important;
+  line-height: 1.55 !important;
+}
+
+@media (max-width: 560px) {
+  h2 {
+    font-size: 24px !important;
+  }
+
+  p {
+    font-size: 15px !important;
+  }
+}
+
+/* ===== Footer: tamaños propios (no usa los tamaños grandes de títulos y párrafos del sitio) ===== */
+.site-footer .footer-column h2 {
+  position: relative;
+  margin: 0 0 10px;
+  padding-bottom: 10px;
+  color: #fff;
+  font-size: 14px !important;
+  letter-spacing: 0.12em !important;
+  line-height: 1.3 !important;
+  text-transform: uppercase;
+}
+
+/* Filete dorado bajo cada título del footer. */
+.site-footer .footer-column h2::after {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 28px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--gold);
+  content: "";
+}
+
+.site-footer .footer-column > a {
+  font-size: 14px;
+  transition: color 160ms ease, transform 160ms ease;
+}
+
+.site-footer .footer-column > a:hover {
+  color: #f1dc98;
+  transform: translateX(3px);
+}
+
+.site-footer .footer-company p {
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+}
+
+.site-footer .footer-hour p {
+  font-size: 13px !important;
+  line-height: 1.45 !important;
+}
+
+.site-footer .footer-legal p {
+  font-size: 12.5px !important;
+  line-height: 1.55 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-footer .footer-column > a {
+    transition: none;
+  }
+}
+
+.site-footer .footer-hour strong {
+  font-size: 12.5px !important;
+  letter-spacing: 0.02em;
+}
+
+.site-footer .footer-address span {
+  font-size: 13px !important;
+}
+
+.site-footer .footer-legal nav a,
+.site-footer .footer-legal small {
+  font-size: 12px !important;
 }

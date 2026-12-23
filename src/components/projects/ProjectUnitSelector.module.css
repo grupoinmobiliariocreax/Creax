@@ -255,3 +255,84 @@
     font-size: 10px;
   }
 }
+
+/* Tarjeta del plano en azul CREAX y franja inferior dorada. */
+.project-unit-selector-section .project-unit-selector-card {
+  border-color: #163a78;
+  background: linear-gradient(145deg, #0f2f66 0%, #0c1e40 100%);
+  box-shadow: 0 16px 34px rgb(12 30 64 / 30%);
+}
+
+.project-unit-selector-section .project-unit-selector-card-header {
+  border-bottom-color: rgb(255 255 255 / 14%);
+}
+
+.project-unit-selector-section .project-unit-selector-icon {
+  color: #e2c15a;
+}
+
+.project-unit-selector-section .project-unit-selector-details h3 {
+  color: #e2c15a;
+}
+
+.project-unit-selector-section .project-unit-selector-details p {
+  color: #fff;
+}
+
+.project-unit-selector-section .project-unit-selector-summary {
+  margin-top: 12px;
+  background: linear-gradient(135deg, #e2c15a 0%, #c9a227 55%, #b48a1c 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 35%);
+}
+
+.project-unit-selector-section .project-unit-selector-summary span {
+  color: rgb(12 30 64 / 75%);
+  font-weight: 600;
+}
+
+.project-unit-selector-section .project-unit-selector-summary strong,
+.project-unit-selector-section .project-unit-selector-summary > div:last-child strong {
+  color: #0c1e40;
+}
+
+.project-unit-selector-section .project-unit-selector-summary {
+  padding: 14px 12px;
+}
+
+.project-unit-selector-section .project-unit-selector-summary span {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+.project-unit-selector-section .project-unit-selector-summary strong {
+  font-size: 16px;
+}
+
+/* Celular: plano más grande (menos relleno) y franja dorada sin textos encimados. */
+@media (max-width: 560px) {
+  .project-unit-selector-section .project-unit-selector-card {
+    padding: 12px 8px 10px;
+    border-radius: 14px;
+  }
+
+  .project-unit-selector-section .project-unit-selector-plan {
+    margin-top: 10px;
+    border-radius: 8px;
+  }
+
+  .project-unit-selector-section .project-unit-selector-summary {
+    gap: 6px;
+    padding: 10px 6px;
+  }
+
+  .project-unit-selector-section .project-unit-selector-summary span {
+    font-size: 9px;
+    letter-spacing: 0;
+    line-height: 1.25;
+  }
+
+  .project-unit-selector-section .project-unit-selector-summary strong {
+    font-size: 14px;
+    line-height: 1.2;
+  }
+}

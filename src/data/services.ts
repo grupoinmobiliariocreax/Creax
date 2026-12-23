@@ -64,9 +64,11 @@ export const completedProjects: CompletedProject[] = [
     name: "Eterna Primavera",
     location: "Las Torrecitas · Cajamarca",
     year: "2026",
-    status: "Entregado",
+    status: "Etapa Final",
     detail: "Exclusivo San Isidro",
-    highlight: "Entrega exitosa",
+    highlight: "En Etapa Final de Construcción",
+    image: "/images/eterna_primavera/eterna_primavera_card.jpeg",
+    imageAlt: "Edificio residencial Eterna Primavera",
   },
   {
     name: "Yurimaguas River",
@@ -121,9 +123,10 @@ export const completedProjectsEn: Translation<CompletedProject[]> = [
     imageAlt: "Prime Tower residential building",
   },
   {
-    status: "Delivered",
+    status: "Final Stage",
     detail: "Exclusive San Isidro",
-    highlight: "Successful delivery",
+    highlight: "In the Final Stage of Construction",
+    imageAlt: "Eterna Primavera residential building",
   },
   {
     status: "Under construction",

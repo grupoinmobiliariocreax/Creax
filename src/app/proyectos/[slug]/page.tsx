@@ -9,6 +9,9 @@ interface ProjectPageProps {
   params: Promise<{ slug: string }>;
 }
 
+/** La ficha depende del slug de la URL: se permite que la navegación espere a cargarla. */
+export const instant = false;
+
 export function generateStaticParams() {
   return featuredProjects.map(({ slug }) => ({ slug }));
 }

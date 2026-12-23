@@ -1,0 +1,61 @@
+/* Zona de Nosotros con la fachada de fondo (desde la trayectoria hasta el footer). */
+.about-backdrop {
+  position: relative;
+  isolation: isolate;
+}
+
+.about-backdrop-media {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: clip;
+  background: #dce7f8;
+}
+
+/* La imagen se queda fija en pantalla (sticky) mientras se baja por las secciones. */
+.about-backdrop-image {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  background: url("/images/fachada_1.jpeg") center 30% / cover no-repeat;
+}
+
+/* Velo claro para que los textos oscuros se lean bien sin ocultar la fachada. */
+.about-backdrop-media::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(233 240 251 / 66%), rgb(220 231 248 / 74%));
+  content: "";
+}
+
+/* Secciones transparentes para dejar ver la fachada. */
+.about-backdrop .about-page.about-page,
+.about-backdrop .site-frame .services-module,
+.about-backdrop .services-module.services-module {
+  background: transparent;
+}
+
+/* La foto del equipo tapa el fondo, como antes. */
+.about-backdrop .about-page .about-cover {
+  position: relative;
+  background: #fff;
+}
+
+/* Franja roja de valores: se mantiene roja pero deja ver un poco la fachada. */
+.about-backdrop .values-section.values-section {
+  background: rgb(184 58 45 / 88%);
+}
+
+/* Etiqueta "Pilares fundamentales" (sobre "Nuestros Valores"), más grande. */
+.values-section .values-heading.values-heading > span {
+  padding: 7px 18px;
+  font-size: clamp(13px, 1.1vw, 15px);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+/* Franja dorada "El momento de invertir...": pegada a la sección roja de valores, sin espacio entre ambas. */
+.about-backdrop .investment-callout.investment-callout {
+  margin-top: 0;
+}

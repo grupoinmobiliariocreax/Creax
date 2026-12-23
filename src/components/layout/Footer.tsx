@@ -1,9 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { customerServiceEmail } from "@/data/customerService";
+import { creaxWhatsAppLink, customerServiceEmail } from "@/data/customerService";
 import Link from "next/link";
 import { socialLinks } from "@/data/social";
+import { socialIconPaths } from "./socialIcons";
 import { useT } from "@/i18n/LanguageProvider";
 import "./Footer.module.css";
 
@@ -88,35 +89,6 @@ interface FooterProps {
   floatingContact?: boolean;
 }
 
-/** Iconos de redes en línea blanca, con el mismo formato que WhatsApp y correo. */
-const socialIconPaths: Record<string, React.ReactNode> = {
-  Facebook: (
-    <path
-      d="M14 8h2.5V4.5H14c-2.2 0-3.8 1.7-3.8 3.9V11H8v3.4h2.2V21h3.5v-6.6h2.5L16.6 11h-2.9V8.7c0-.4.3-.7.7-.7Z"
-      fill="currentColor"
-    />
-  ),
-  Instagram: (
-    <>
-      <rect x="4" y="4" width="16" height="16" rx="4.5" stroke="currentColor" strokeWidth="1.8" />
-      <circle cx="12" cy="12" r="3.7" stroke="currentColor" strokeWidth="1.8" />
-      <circle cx="16.9" cy="7.1" r="1.1" fill="currentColor" />
-    </>
-  ),
-  TikTok: (
-    <path
-      d="M13.5 3.5h3c.2 1.9 1.4 3.3 3.5 3.6v3.1c-1.3 0-2.5-.4-3.5-1v5.9c0 3.1-2.4 5.4-5.4 5.4S5.7 18.2 5.7 15.2c0-3.2 2.8-5.6 6-5.1v3.2c-1.4-.4-2.9.6-2.9 2 0 1.2.9 2.1 2.2 2.1 1.4 0 2.5-1 2.5-2.6V3.5Z"
-      fill="currentColor"
-    />
-  ),
-  YouTube: (
-    <>
-      <rect x="2.8" y="5.5" width="18.4" height="13" rx="4" stroke="currentColor" strokeWidth="1.8" />
-      <path d="m10.2 9.2 4.8 2.8-4.8 2.8V9.2Z" fill="currentColor" />
-    </>
-  ),
-};
-
 export default function Footer({ floatingContact = true }: FooterProps) {
   const t = useT();
 
@@ -167,7 +139,7 @@ export default function Footer({ floatingContact = true }: FooterProps) {
           <h2>{t("Contactos", "Contact")}</h2>
           <a href="tel:+5117104400">
             <PhoneIcon />
-            +51 (01) 710-4400
+            +51 998 459 593
           </a>
           <a href={`mailto:${customerServiceEmail}`}>
             <MailIcon />
@@ -175,7 +147,7 @@ export default function Footer({ floatingContact = true }: FooterProps) {
           </a>
           <div className="footer-socials" aria-label={t("Contacto rápido", "Quick contact")}>
             <a
-              href="https://wa.me/?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20CREAX"
+              href={creaxWhatsAppLink(t("Hola, quiero información sobre CREAX", "Hello, I would like information about CREAX"))}
               target="_blank"
               rel="noreferrer"
               aria-label={t("Abrir WhatsApp", "Open WhatsApp")}
@@ -244,8 +216,10 @@ export default function Footer({ floatingContact = true }: FooterProps) {
       {floatingContact && (
         <a
           className="footer-floating-contact"
-          href="#contacto"
-          aria-label={t("Ir a los datos de contacto de CREAX", "Go to CREAX contact details")}
+          href={creaxWhatsAppLink(t("Hola, quiero información sobre CREAX", "Hello, I would like information about CREAX"))}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={t("Abrir WhatsApp de CREAX", "Open CREAX WhatsApp")}
         >
           <Image src="/images/WhatsApp_icon.png" alt="" width={28} height={28} />
         </a>

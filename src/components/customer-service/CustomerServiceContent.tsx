@@ -1,17 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
-import { useState } from "react";
 import {
   customerServiceChannels,
   customerServiceChannelsEn,
   customerServiceEmail,
   customerServiceWhatsAppNumber,
+  salesWhatsApp,
   type CustomerServiceChannel,
   type CustomerServiceIcon,
 } from "@/data/customerService";
-import { featuredProjects } from "@/data/projects";
 import { useLanguage, useLocalized, useT, type Locale } from "@/i18n/LanguageProvider";
 import "./CustomerServiceContent.module.css";
 
@@ -58,12 +56,50 @@ function getChannelHref(channel: CustomerServiceChannel, locale: Locale, project
 /** PDF de garantías en /public/documents; el enlace lo descarga directamente. */
 const warrantyPolicyPdf = `/documents/${encodeURIComponent("Resumen Ejecutivo de Políticas de Garantía.pdf")}`;
 
+/** Servicios de atención directa bajo el botón "Contactar con un asesor". */
+const quickServices = [
+  {
+    icon: "M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20V4a.5.5 0 0 1 0-.5Zm7 0V8h4M9.5 12h5m-5 3.5h5",
+    title: "Información de tu propiedad",
+    titleEn: "Information about your property",
+    text: "Orientación sobre documentación y procesos de compra.",
+    textEn: "Guidance on documents and purchase processes.",
+  },
+  {
+    icon: "M4.5 14v-2a7.5 7.5 0 0 1 15 0v2M4.5 14a1.5 1.5 0 0 1 1.5-1.5h1v5H6A1.5 1.5 0 0 1 4.5 16v-2Zm15 0a1.5 1.5 0 0 0-1.5-1.5h-1v5h1a1.5 1.5 0 0 0 1.5-1.5v-2ZM17 17.5c0 1.5-1.5 2.5-4 2.5",
+    title: "Atención personalizada",
+    titleEn: "Personalized attention",
+    text: "Resolvemos tus consultas y te brindamos orientación.",
+    textEn: "We answer your questions and guide you.",
+  },
+  {
+    icon: "M12 3.5 5.5 6v5c0 4.2 2.7 7.4 6.5 9 3.8-1.6 6.5-4.8 6.5-9V6L12 3.5Zm-3 8.5 2 2 4-4",
+    title: "Garantías y respaldo",
+    titleEn: "Warranties and support",
+    text: "Información sobre garantías y compromisos de atención.",
+    textEn: "Information on warranties and service commitments.",
+  },
+  {
+    icon: "M4 5h11v8H8.5L5 15.5V13H4V5Zm11 3h5v8h-1v2.5L15.5 16H10v-3",
+    title: "Consultas y solicitudes",
+    titleEn: "Questions and requests",
+    text: "Un canal directo para comunicarte con CREAX.",
+    textEn: "A direct channel to reach CREAX.",
+  },
+];
+
 export default function CustomerServiceContent() {
-  const [selectedSlug, setSelectedSlug] = useState("");
   const t = useT();
   const { locale } = useLanguage();
   const channels = useLocalized(customerServiceChannels, customerServiceChannelsEn);
-  const selectedProject = featuredProjects.find((project) => project.slug === selectedSlug);
+
+  // Contacto directo con un asesor por WhatsApp, con un mensaje según el tema elegido.
+  const advisorHref = (topic?: string) => {
+    const message = topic
+      ? t(`Hola, quiero hablar con un asesor de CREAX sobre: ${topic}.`, `Hello, I would like to talk to a CREAX advisor about: ${topic}.`)
+      : t("Hola, quiero hablar con un asesor de CREAX.", "Hello, I would like to talk to a CREAX advisor.");
+    return `https://wa.me/${salesWhatsApp.number}?text=${encodeURIComponent(message)}`;
+  };
 
   return (
     <main className="customer-service-page">
@@ -91,39 +127,41 @@ export default function CustomerServiceContent() {
           )}
           <strong>{t("CREAX Grupo Inmobiliario", "CREAX Real Estate Group")}</strong>
           {t(
-            ". Selecciona tu proyecto para acceder a toda la información, trámites, soporte y garantías que necesitas.",
-            ". Select your project to access all the information, procedures, support and warranties you need.",
+            ". Contacta directamente con un asesor para resolver tus consultas sobre información, trámites, soporte y garantías.",
+            ". Contact an advisor directly for help with information, procedures, support and warranties.",
           )}
         </p>
 
-        <div className="customer-service-project-select">
-          <label className="customer-service-sr-only" htmlFor="customer-service-project">
-            {t("Selecciona tu proyecto", "Select your project")}
-          </label>
-          <select
-            id="customer-service-project"
-            value={selectedSlug}
-            onChange={(event) => setSelectedSlug(event.target.value)}
-          >
-            <option value="">{t("Selecciona tu proyecto", "Select your project")}</option>
-            {featuredProjects.map((project) => (
-              <option value={project.slug} key={project.slug}>
-                {project.name}
-              </option>
-            ))}
-          </select>
-          <span className="customer-service-select-chevron" aria-hidden="true" />
+        <div className="customer-service-advisor">
+          <a className="customer-service-advisor-button" href={advisorHref()} target="_blank" rel="noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M19.5 11.6a7.5 7.5 0 0 1-11.1 6.6L4 19.5l1.4-4.2a7.5 7.5 0 1 1 14.1-3.7Z"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinejoin="round"
+              />
+            </svg>
+            {t("Contactar con un asesor", "Contact an advisor")}
+          </a>
+          <p>{t("Atención personalizada para nuestros clientes.", "Personalized attention for our customers.")}</p>
         </div>
 
-        <p className="customer-service-selection" aria-live="polite">
-          {selectedProject && (
-            <>
-              {t("Tus solicitudes se enviarán para ", "Your requests will be sent for ")}
-              <strong>{selectedProject.name}</strong>.{" "}
-              <Link href={`/proyectos/${selectedProject.slug}`}>{t("Ver proyecto", "View project")}</Link>
-            </>
-          )}
-        </p>
+        <ul className="customer-service-quick" aria-label={t("Servicios de atención directa", "Direct support services")}>
+          {quickServices.map((service) => (
+            <li key={service.icon}>
+              <a href={advisorHref(t(service.title, service.titleEn))} target="_blank" rel="noreferrer">
+                <span className="customer-service-quick-icon">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d={service.icon} stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </span>
+                <strong>{t(service.title, service.titleEn)}</strong>
+                <small>{t(service.text, service.textEn)}</small>
+              </a>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="customer-service-channels" aria-labelledby="customer-service-channels">
@@ -165,7 +203,7 @@ export default function CustomerServiceContent() {
                 </ul>
                 <a
                   className={`customer-service-card-action ${isWhatsApp ? "customer-service-card-action-gold" : ""}`}
-                  href={getChannelHref(channel, locale, selectedProject?.name)}
+                  href={getChannelHref(channel, locale)}
                   target={isWhatsApp ? "_blank" : undefined}
                   rel={isWhatsApp ? "noreferrer" : undefined}
                 >

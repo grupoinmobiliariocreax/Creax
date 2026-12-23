@@ -1,7 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { socialLinks } from "@/data/social";
+import { socialIconPaths } from "@/components/layout/socialIcons";
+import { creaxWhatsAppLink } from "@/data/customerService";
 import { useT } from "@/i18n/LanguageProvider";
 import "./Hero.module.css";
 
@@ -50,7 +51,7 @@ export default function Hero() {
         </p>
         <a
           className="hero-informes"
-          href="https://wa.me/?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20los%20proyectos%20de%20CREAX"
+          href={creaxWhatsAppLink(t("Hola, quiero información sobre los proyectos de CREAX", "Hello, I would like information about CREAX projects"))}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={t("Pedir informes por WhatsApp", "Request information on WhatsApp")}
@@ -65,20 +66,16 @@ export default function Hero() {
         {socialLinks.map((social) => (
           <a
             key={social.name}
-            className="hero-social-link"
+            className={`hero-social-link hero-social-link--${social.name.toLowerCase()}`}
             href={social.href}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={t(`CREAX en ${social.name}`, `CREAX on ${social.name}`)}
             title={social.name}
           >
-            <Image
-              src={social.icon}
-              alt=""
-              width={44}
-              height={44}
-              style={{ transform: `scale(${social.scale})` }}
-            />
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              {socialIconPaths[social.name]}
+            </svg>
           </a>
         ))}
       </nav>

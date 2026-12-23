@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { featuredProjects, featuredProjectsEn } from "@/data/projects";
+import { creaxWhatsAppLink } from "@/data/customerService";
 import { useLocalized, useT } from "@/i18n/LanguageProvider";
 import "./ProjectsGrid.module.css";
 
@@ -106,7 +107,7 @@ export default function ProjectsGrid() {
                 <div className="listing-features">
                   <span>
                     <ApartmentIcon />
-                    {t("Departamentos", "Apartments")}
+                    {project.propertyType}
                   </span>
                   <span>
                     <AreaIcon />
@@ -128,7 +129,14 @@ export default function ProjectsGrid() {
                 </Link>
                 <a
                   className="listing-button listing-button--whatsapp"
-                  href="#contacto"
+                  href={creaxWhatsAppLink(
+                    t(
+                      `Hola, quiero información sobre los proyectos de CREAX, especialmente por ${project.name}`,
+                      `Hello, I would like information about CREAX projects, especially ${project.name}`,
+                    ),
+                  )}
+                  target="_blank"
+                  rel="noreferrer"
                   aria-label={t(
                     `Consultar por WhatsApp sobre ${project.name}`,
                     `Ask on WhatsApp about ${project.name}`,
@@ -145,16 +153,27 @@ export default function ProjectsGrid() {
 
       <section className="projects-promo" aria-labelledby="projects-promo-title">
         <div className="projects-banner">
-          <p className="projects-eyebrow">{t("Portafolio residencial 2026", "Residential portfolio 2026")}</p>
-          <h2 id="projects-promo-title">
-            {t("Haz realidad tu próxima gran inversión", "Make your next great investment a reality")}
-          </h2>
-          <p>
-            {t(
-              "Explora nuestro portafolio de proyectos residenciales diseñados con la más alta solidez arquitectónica, ubicaciones estratégicas y acabados de vanguardia.",
-              "Explore our portfolio of residential projects designed with the highest architectural strength, strategic locations and cutting-edge finishes.",
-            )}
-          </p>
+          <div className="projects-banner-copy">
+            <p className="projects-eyebrow">{t("Portafolio residencial 2026", "Residential portfolio 2026")}</p>
+            <h2 id="projects-promo-title">
+              {t("Haz realidad tu próxima gran inversión", "Make your next great investment a reality")}
+            </h2>
+            <p className="projects-banner-text">
+              {t(
+                "Explora nuestro portafolio de proyectos residenciales diseñados con la más alta solidez arquitectónica, ubicaciones estratégicas y acabados de vanguardia.",
+                "Explore our portfolio of residential projects designed with the highest architectural strength, strategic locations and cutting-edge finishes.",
+              )}
+            </p>
+          </div>
+
+          <div className="projects-banner-actions">
+            <a className="projects-banner-button projects-banner-button--primary" href="#proyectos">
+              {t("Ver proyectos", "View projects")} <span aria-hidden="true">→</span>
+            </a>
+            <a className="projects-banner-button" href="#contacto">
+              {t("Agenda una asesoría", "Book a consultation")}
+            </a>
+          </div>
         </div>
       </section>
     </section>

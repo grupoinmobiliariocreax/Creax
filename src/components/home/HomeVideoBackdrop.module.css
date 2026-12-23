@@ -1,0 +1,312 @@
+/* Zona del Home con video de fondo (franja dorada, proyectos y testimonios). */
+.home-video-zone {
+  position: relative;
+  isolation: isolate;
+}
+
+.home-video-zone-media {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: clip;
+  background: #0c2c57;
+}
+
+/* El video se queda fijo en pantalla (sticky) mientras se baja por las secciones. */
+.home-video-zone-video {
+  position: sticky;
+  top: 0;
+  display: block;
+  width: 100%;
+  height: 100vh;
+  object-fit: cover;
+}
+
+/* Velo oscuro sobre el video para que los textos blancos se lean bien. */
+.home-video-zone-media::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(8 24 52 / 62%), rgb(8 24 52 / 72%));
+  content: "";
+}
+
+/* Secciones transparentes para dejar ver el video. */
+.home-video-zone .projects-section,
+.home-video-zone .testimonials-section {
+  background: transparent;
+}
+
+/* Franja dorada: se mantiene dorada pero deja ver un poco el video. */
+.home-video-zone .stats-banner {
+  background: rgb(212 175 55 / 84%);
+  backdrop-filter: blur(2px);
+}
+
+/* Banda azul de la promoción: algo translúcida sobre el video. */
+.home-video-zone .projects-promo {
+  background: linear-gradient(110deg, rgb(7 53 143 / 82%), rgb(16 75 180 / 78%) 48%, rgb(18 45 99 / 82%));
+}
+
+/* Títulos y textos que quedan directamente sobre el video, en blanco. */
+.home-video-zone .projects-heading h2,
+.home-video-zone .testimonials-heading h2 {
+  color: #fff;
+  text-shadow: 0 2px 12px rgb(0 0 0 / 30%);
+}
+
+.home-video-zone .projects-description,
+.home-video-zone .testimonials-heading > p:last-child {
+  color: rgb(255 255 255 / 86%);
+}
+
+.home-video-zone .testimonials-eyebrow {
+  color: #f1dc98;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-video-zone-video {
+    display: none;
+  }
+}
+
+/* "CREAX / Grupo Inmobiliario" de la franja dorada, más grande. */
+.stats-banner .stats-brand.stats-brand strong {
+  font-size: clamp(28px, 2.8vw, 38px);
+  font-weight: 850;
+  letter-spacing: 0.01em;
+  line-height: 1.05;
+}
+
+.stats-banner .stats-brand.stats-brand span {
+  margin-top: 6px;
+  font-size: clamp(16px, 1.45vw, 20px);
+}
+
+@media (max-width: 560px) {
+  .stats-banner .stats-brand.stats-brand strong {
+    font-size: 26px;
+  }
+
+  .stats-banner .stats-brand.stats-brand span {
+    font-size: 15px;
+  }
+}
+
+/* "Tu futuro comienza aquí." y su texto: más grandes y sobrios. */
+.stats-banner .stats-message.stats-message h2 {
+  position: relative;
+  margin: 0 0 14px;
+  padding-bottom: 10px;
+  color: var(--navy);
+  font-size: clamp(26px, 2.7vw, 36px);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.12;
+}
+
+/* Filete fino bajo el título. */
+.stats-banner .stats-message.stats-message h2::after {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 56px;
+  height: 2px;
+  background: var(--navy);
+  content: "";
+}
+
+.stats-banner .stats-message.stats-message p {
+  max-width: 600px;
+  color: #1f2a3d;
+  font-size: clamp(14px, 1.15vw, 16px);
+  font-weight: 500;
+  line-height: 1.65;
+}
+
+@media (max-width: 560px) {
+  .stats-banner .stats-message.stats-message h2 {
+    font-size: 24px;
+  }
+
+  .stats-banner .stats-message.stats-message p {
+    font-size: 14px;
+  }
+}
+
+/* "Grupo Inmobiliario" sin negrita. */
+.stats-banner .stats-brand.stats-brand span {
+  font-weight: 400;
+}
+
+/* Texto "Desarrollamos proyectos..." con el mismo tamaño y peso que "Grupo Inmobiliario". */
+.stats-banner .stats-message.stats-message p {
+  font-size: clamp(16px, 1.45vw, 20px);
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+@media (max-width: 560px) {
+  .stats-banner .stats-message.stats-message p {
+    font-size: 15px;
+  }
+}
+
+/* "Tu espacio para vivir, tu oportunidad para invertir" del mismo tamaño que "Tu futuro comienza aquí.". */
+.home-video-zone .projects-heading.projects-heading h2 {
+  font-size: clamp(26px, 2.7vw, 36px);
+  letter-spacing: -0.01em;
+  line-height: 1.12;
+}
+
+@media (max-width: 560px) {
+  .home-video-zone .projects-heading.projects-heading h2 {
+    font-size: 24px;
+  }
+}
+
+/* "Conoce nuestros proyectos..." con el mismo tamaño y peso que "Grupo Inmobiliario". */
+.home-video-zone .projects-heading .projects-description.projects-description {
+  font-size: clamp(16px, 1.45vw, 20px);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+@media (max-width: 560px) {
+  .home-video-zone .projects-heading .projects-description.projects-description {
+    font-size: 15px;
+  }
+}
+
+/* "Años de experiencia" y "Entregas puntuales" con el mismo tipo y tamaño que "Grupo Inmobiliario". */
+.stats-banner .stats-numbers .stat.stat span {
+  font-size: clamp(16px, 1.45vw, 20px);
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+@media (max-width: 560px) {
+  .stats-banner .stats-numbers .stat.stat span {
+    font-size: 15px;
+  }
+}
+
+/* "Años de experiencia" y "Entregas puntuales": un poco más chicos. */
+.stats-banner .stats-numbers .stat.stat span {
+  font-size: clamp(13px, 1.05vw, 15px);
+}
+
+@media (max-width: 560px) {
+  .stats-banner .stats-numbers .stat.stat span {
+    font-size: 13px;
+  }
+}
+
+/* ===== Franja "Tu futuro comienza aquí": tarjeta moderna flotante =====
+   Tarjeta de vidrio dorado sobre el video, con bordes redondeados y cifras en mini tarjetas. */
+.home-video-zone .stats-banner.stats-banner {
+  position: relative;
+  max-width: 1280px;
+  min-height: 0;
+  margin: clamp(28px, 4vw, 48px) auto 0;
+  padding: clamp(24px, 2.6vw, 34px) clamp(24px, 3.4vw, 44px);
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 45%);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse 40% 120% at 0% 0%, rgb(255 255 255 / 35%), transparent 70%),
+    linear-gradient(120deg, rgb(214 180 56 / 90%), rgb(241 220 152 / 86%) 55%, rgb(203 164 44 / 90%));
+  box-shadow: 0 20px 50px rgb(0 0 0 / 28%);
+  backdrop-filter: blur(14px) saturate(1.3);
+}
+
+/* Marca: sin la línea divisoria; CREAX en una cápsula azul. */
+.home-video-zone .stats-banner .stats-brand.stats-brand {
+  align-items: flex-start;
+  border-right: 0;
+}
+
+.home-video-zone .stats-banner .stats-brand.stats-brand strong {
+  padding: 8px 18px;
+  border-radius: 14px;
+  background: var(--navy);
+  box-shadow: 0 8px 18px rgb(15 44 89 / 30%);
+  color: #fff;
+  letter-spacing: 0.06em;
+}
+
+.home-video-zone .stats-banner .stats-brand.stats-brand span {
+  margin-top: 10px;
+  padding-left: 4px;
+  color: var(--navy);
+}
+
+/* Cifras en mini tarjetas de vidrio claro. */
+.home-video-zone .stats-banner .stats-numbers.stats-numbers {
+  gap: 12px;
+}
+
+.home-video-zone .stats-banner .stats-numbers .stat.stat {
+  min-width: 132px;
+  padding: 16px 18px 14px;
+  border: 1px solid rgb(255 255 255 / 65%);
+  border-radius: 16px;
+  background: rgb(255 255 255 / 42%);
+  box-shadow: 0 6px 18px rgb(122 92 10 / 18%);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.home-video-zone .stats-banner .stats-numbers .stat.stat:hover {
+  box-shadow: 0 12px 24px rgb(122 92 10 / 26%);
+  transform: translateY(-3px);
+}
+
+.home-video-zone .stats-banner .stats-numbers .stat.stat strong {
+  font-size: clamp(28px, 2.8vw, 38px);
+}
+
+.home-video-zone .stats-banner .stats-numbers .stat.stat span {
+  margin-top: 8px;
+  color: #3d3a2a;
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 1280px) {
+  .home-video-zone .stats-banner.stats-banner {
+    margin-inline: clamp(14px, 3vw, 32px);
+  }
+}
+
+@media (max-width: 560px) {
+  .home-video-zone .stats-banner.stats-banner {
+    border-radius: 18px;
+  }
+
+  .home-video-zone .stats-banner .stats-numbers .stat.stat {
+    min-width: 0;
+    flex: 1 1 0;
+    padding: 12px 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-video-zone .stats-banner .stats-numbers .stat.stat {
+    transition: none;
+  }
+}
+
+/* El margen superior de la tarjeta queda dentro de la zona del video (sin franja blanca). */
+.home-video-zone.home-video-zone {
+  display: flow-root;
+}
+
+/* Etiquetas de las cifras dentro de sus tarjetas (pueden ir en dos líneas). */
+.home-video-zone .stats-banner .stats-numbers .stat.stat {
+  width: 150px;
+  min-width: 0;
+}
+
+.home-video-zone .stats-banner .stats-numbers .stat.stat span {
+  letter-spacing: 0.03em;
+  line-height: 1.25;
+  white-space: normal;
+}

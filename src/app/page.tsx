@@ -1,4 +1,5 @@
 import Hero from "@/components/home/Hero";
+import HomeVideoBackdrop from "@/components/home/HomeVideoBackdrop";
 import ProjectsGrid from "@/components/home/ProjectsGrid";
 import StatsBanner from "@/components/home/StatsBanner";
 import Testimonials from "@/components/home/Testimonials";
@@ -13,9 +14,11 @@ export default function Home() {
       <Navbar overlay />
       <main>
         <Hero />
-        <StatsBanner />
-        <ProjectsGrid />
-        <Testimonials />
+        <HomeVideoBackdrop>
+          <StatsBanner />
+          <ProjectsGrid />
+          <Testimonials />
+        </HomeVideoBackdrop>
       </main>
       <Footer floatingContact={false} />
     </div>

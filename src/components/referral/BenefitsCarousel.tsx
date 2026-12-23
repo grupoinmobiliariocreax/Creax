@@ -10,17 +10,17 @@ import "./BenefitsCarousel.module.css";
 /** Foto, subtítulo y etiqueta de cada beneficio. Las fotos están en /public/images. */
 const benefitMedia: Record<ReferralBenefitIcon, { image: string; tag: [string, string]; subtitle: [string, string] }> = {
   money: {
-    image: "/images/fachada_1.jpeg",
+    image: "/images/pasa_la_voz_y_gana.jpg",
     tag: ["Bono", "Bonus"],
     subtitle: ["Por cada venta concretada", "For every closed sale"],
   },
   people: {
-    image: "/images/interior_1.jpeg",
+    image: "/images/sin_limite_de_referidos.png",
     tag: ["Sin límites", "Unlimited"],
     subtitle: ["Refiere a quien quieras", "Refer anyone you like"],
   },
   shield: {
-    image: "/images/alrededores.png",
+    image: "/images/asesoria_integral.png",
     tag: ["Te acompañamos", "We guide you"],
     subtitle: ["Asesoría en todo el proceso", "Support at every step"],
   },

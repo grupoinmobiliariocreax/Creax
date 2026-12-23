@@ -1,6 +1,7 @@
 "use client";
 
-import { customerServiceWhatsAppNumber } from "@/data/customerService";
+import Image from "next/image";
+import { creaxWhatsAppLink } from "@/data/customerService";
 import { useT } from "@/i18n/LanguageProvider";
 import "./ProjectPromotionBanner.module.css";
 
@@ -8,16 +9,30 @@ interface ProjectPromotionBannerProps {
   projectName: string;
 }
 
+/** Promoción vigente: separa con el 30% en Aura Signature o Yurimaguas River y llévate un iPhone 17 Pro Max. */
 export default function ProjectPromotionBanner({
   projectName,
 }: ProjectPromotionBannerProps) {
   const t = useT();
-  // Abre WhatsApp con un mensaje listo. Si aún no hay número de CREAX, WhatsApp pide elegir el contacto.
-  const message = t(
-    `Hola, quiero hablar con un asesor sobre la promoción de fin de año en ${projectName}.`,
-    `Hello, I would like to talk to an advisor about the year-end promotion at ${projectName}.`,
+  // Abren el WhatsApp de CREAX con un mensaje listo.
+  const iphoneUrl = creaxWhatsAppLink(
+    t(
+      "Hola, quiero separar mi departamento con el 30% y llevarme el iPhone 17 Pro Max.",
+      "Hello, I would like to reserve my apartment with 30% and get the iPhone 17 Pro Max.",
+    ),
   );
-  const whatsAppUrl = `https://wa.me/${customerServiceWhatsAppNumber.replace(/\D/g, "")}?text=${encodeURIComponent(message)}`;
+  const advisorUrl = creaxWhatsAppLink(
+    t(
+      `Hola, quiero hablar con un asesor sobre la promoción del iPhone 17 Pro Max (vi el proyecto ${projectName}).`,
+      `Hello, I would like to talk to an advisor about the iPhone 17 Pro Max promotion (I saw the ${projectName} project).`,
+    ),
+  );
+
+  const chips = [
+    t("Desde S/ 107,500", "From S/ 107,500"),
+    t("Departamentos y minidepartamentos", "Apartments and mini-apartments"),
+    "Cajamarca",
+  ];
 
   return (
     <section
@@ -28,51 +43,85 @@ export default function ProjectPromotionBanner({
         <span className="project-promotion-label">
           <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path
-              d="M8 1.5v2m0 9v2m6.5-6.5h-2m-9 0h-2m11.1-4.6-1.4 1.4m-6.4 6.4-1.4 1.4m9.2 0-1.4-1.4m-6.4-6.4L3.4 3.4M11 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+              d="M2.5 4h11v9.5h-11V4Zm0 3h11M5.5 2.5V5m5-2.5V5"
               stroke="currentColor"
-              strokeWidth="1.4"
+              strokeWidth="1.3"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
           </svg>
-          {t("Solo por fin de año", "Only for year-end")}
+          {t("Promo válida hasta el 31 de marzo 2027", "Promo valid until March 31, 2027")}
         </span>
+
         <h2 id="project-promotion-title">
-          {t(
-            "¡Aprovecha hasta S/ 5,000 de descuento por fin de año!",
-            "Get up to S/ 5,000 off this year-end!",
-          )}
+          {t("¡Separa con el ", "Reserve with ")}
+          <em>30%</em>
+          {t(" y llévate un ", " and get an ")}
+          <em>iPhone 17 Pro Max</em>!
         </h2>
-        <p>
+
+        <p className="project-promotion-text">
+          {t("Separa tu departamento o minidepartamento en ", "Reserve your apartment or mini-apartment at ")}
+          <strong>Aura Signature</strong>
+          {t(" o ", " or ")}
+          <strong>Yurimaguas River</strong>
           {t(
-            `El proyecto ${projectName} cuenta con tecnologías eco-sostenibles que reducen tu consumo de agua y energía, calificando al mayor beneficio económico de vivienda social.`,
-            `The ${projectName} project features eco-sustainable technologies that reduce your water and energy consumption, qualifying for the highest social housing financial benefit.`,
+            " con solo el 30% y te llevas automáticamente un iPhone 17 Pro Max.",
+            " with only 30% and automatically get an iPhone 17 Pro Max.",
           )}
         </p>
+
+        <ul className="project-promotion-chips">
+          {chips.map((chip) => (
+            <li key={chip}>{chip}</li>
+          ))}
+        </ul>
+
+        <div className="project-promotion-actions">
+          <a
+            className="project-promotion-button project-promotion-button--primary"
+            href={iphoneUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <rect x="5.5" y="2" width="9" height="16" rx="2" stroke="currentColor" strokeWidth="1.6" />
+              <path d="M9 15h2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+            </svg>
+            {t("¡Quiero mi iPhone!", "I want my iPhone!")}
+          </a>
+          <a
+            className="project-promotion-button"
+            href={advisorUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path
+                d="M3 4.5h14v10H9l-4.5 3v-3H3v-10Z"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinejoin="round"
+              />
+              <path d="M6.5 8h7m-7 3h4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+            </svg>
+            {t("Hablar con un asesor", "Talk to an advisor")}
+          </a>
+        </div>
       </div>
 
-      <a
-        className="project-promotion-link"
-        href={whatsAppUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <path
-            d="M3 4.5h14v10H9l-4.5 3v-3H3v-10Z"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M6.5 8h7m-7 3h4"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-          />
-        </svg>
-        {t("Hablar con un Asesor", "Talk to an Advisor")}
-      </a>
+      <div className="project-promotion-visual">
+        <Image
+          src="/images/promocion_creax/promo_creax.png"
+          alt={t(
+            "Edificios Aura Signature y Yurimaguas River con un iPhone 17 Pro Max de CREAX",
+            "Aura Signature and Yurimaguas River buildings with a CREAX iPhone 17 Pro Max",
+          )}
+          width={1137}
+          height={1178}
+          sizes="(max-width: 900px) 80vw, 520px"
+        />
+      </div>
     </section>
   );
 }
