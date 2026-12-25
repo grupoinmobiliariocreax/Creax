@@ -19,6 +19,7 @@ export default function ProjectAvailabilityBoard({ floors }: ProjectAvailability
   const allFloors = floors ?? defaultFloors;
   const units = allFloors.flatMap((floor) => floor.units).filter((unit) => unit.status);
   const availableCount = units.filter((unit) => unit.status === "Disponible").length;
+  const reservedCount = units.filter((unit) => unit.status === "Separado").length;
   const soldCount = units.filter((unit) => unit.status === "Vendido").length;
   // Con 4 o más unidades por piso se usa una versión compacta (recuadros más chicos y sobrios).
   const compact = allFloors.some((floor) => floor.units.length >= 4);
@@ -51,6 +52,12 @@ export default function ProjectAvailabilityBoard({ floors }: ProjectAvailability
               <i aria-hidden="true" />
               {t("Disponible", "Available")} ({availableCount})
             </span>
+            {reservedCount > 0 && (
+              <span className="availability-board-chip availability-board-chip--reserved">
+                <i aria-hidden="true" />
+                {t("Separado", "Reserved")} ({reservedCount})
+              </span>
+            )}
             <span className="availability-board-chip availability-board-chip--sold">
               <i aria-hidden="true" />
               {t("Vendido", "Sold")} ({soldCount})
@@ -78,7 +85,14 @@ export default function ProjectAvailabilityBoard({ floors }: ProjectAvailability
             <h3>{floor.floor}</h3>
             <ul>
               {floor.units.map((unit) => {
-                const tone = unit.status === "Disponible" ? "available" : unit.status === "Vendido" ? "sold" : "neutral";
+                const tone =
+                  unit.status === "Disponible"
+                    ? "available"
+                    : unit.status === "Separado"
+                      ? "reserved"
+                      : unit.status === "Vendido"
+                        ? "sold"
+                        : "neutral";
                 const className = `availability-board-unit availability-board-unit--${tone}`;
                 const content = (
                   <>
@@ -92,7 +106,13 @@ export default function ProjectAvailabilityBoard({ floors }: ProjectAvailability
                       )}
                     </span>
                     <span className="availability-board-unit-status">
-                      {tone === "available" ? t("Disponible", "Available") : tone === "sold" ? t("Vendido", "Sold") : t("Consultar", "Inquire")}
+                      {tone === "available"
+                        ? t("Disponible", "Available")
+                        : tone === "reserved"
+                          ? t("Separado", "Reserved")
+                          : tone === "sold"
+                            ? t("Vendido", "Sold")
+                            : t("Consultar", "Inquire")}
                     </span>
                   </>
                 );

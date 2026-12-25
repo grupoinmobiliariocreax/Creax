@@ -56,16 +56,16 @@ export const featuredProjects: Project[] = [
     cardImage: "/images/aura_asignature_cajamarca.jpeg",
     propertyType: "Departamentos y Minidepartamentos",
     area: "desde 43 m²",
-    startingPrice: "S/ 107,500",
+    startingPrice: "S/ 94,600",
     details: {
       eyebrow: "Vista demostrativa · Información del proyecto",
       title: "¡Tu nuevo depa está en Aura Signature!",
       description:
-        "Proyecto multifamiliar exclusivo con departamentos de 2, 3 y 4 habitaciones, ubicado en Av. Jesús de Nazaret y Pasaje Leticia S/N, Barrio Mollepampa. Diseñado para brindarte el confort, modernidad y calidad de vida que tu familia merece, con excelente conectividad y acabados de primera calidad.",
+        "Proyecto multifamiliar de 10 pisos con ascensor y 37 departamentos de 2 dormitorios (43 a 50 m²), todos con vista panorámica, sala, cocina-comedor, baño y lavandería-tendal. Ubicado en Av. Jesús de Nazaret y Pasaje Leticia S/N, Barrio Mollepampa. Puedes comprarlo con acabados (desde S/ 107,500) o sin acabados (desde S/ 94,600).",
       highlights: [
         "Entrega: Mayo 2028",
         "Etapa: Pre Venta",
-        "Departamentos de 2, 3 y 4 Hab.",
+        "Departamentos de 2 dormitorios",
         "Planos 2D Recibidos",
       ],
       address: "Av. Jesús de Nazaret y Paj Leticia S/N, Barrio Mollepampa",
@@ -79,7 +79,7 @@ export const featuredProjects: Project[] = [
       amenities: [
         { icon: "water", label: "Agua" },
         { icon: "elevator", label: "Ascensor" },
-        { icon: "parking", label: "2 Cocheras" },
+        { icon: "parking", label: "4 Cocheras" },
         { icon: "terrace", label: "Terraza" },
       ],
       companyNote: {
@@ -154,7 +154,7 @@ export const featuredProjects: Project[] = [
         {
           floor: "Piso 3",
           units: [
-            { name: "Depa 301", area: "50 m²", status: "Disponible", plan: { level: "3", option: "01" } },
+            { name: "Depa 301", area: "50 m²", status: "Separado", plan: { level: "3", option: "01" } },
             { name: "Depa 302", area: "48 m²", status: "Disponible", plan: { level: "3", option: "02" } },
             { name: "Depa 303", area: "47.5 m²", status: "Disponible", plan: { level: "3", option: "03" } },
             { name: "Depa 304", area: "43 m²", status: "Disponible", plan: { level: "3", option: "04" } },
@@ -163,7 +163,7 @@ export const featuredProjects: Project[] = [
         {
           floor: "Piso 2",
           units: [
-            { name: "Depa 201", area: "50 m²", status: "Disponible", plan: { level: "2", option: "01" } },
+            { name: "Depa 201", area: "50 m²", status: "Vendido", plan: { level: "2", option: "01" } },
             { name: "Depa 202", area: "48 m²", status: "Disponible", plan: { level: "2", option: "02" } },
             { name: "Depa 203", area: "47.5 m²", status: "Disponible", plan: { level: "2", option: "03" } },
             { name: "Depa 204", area: "43 m²", status: "Disponible", plan: { level: "2", option: "04" } },
@@ -172,7 +172,7 @@ export const featuredProjects: Project[] = [
         {
           floor: "Piso 1",
           units: [
-            { name: "Depa 101", area: "50 m²", status: "Disponible" },
+            { name: "Depa 101", area: "50 m²", status: "Vendido" },
           ],
         },
       ],
@@ -269,7 +269,7 @@ export const featuredProjects: Project[] = [
         {
           floor: "Piso 6",
           units: [
-            { name: "Depa 601", area: "70.18 m²", status: "Disponible" },
+            { name: "Depa 601", area: "70.18 m²", status: "Vendido" },
             { name: "Depa 602", area: "70.00 m²", status: "Disponible" },
           ],
         },
@@ -283,35 +283,35 @@ export const featuredProjects: Project[] = [
         {
           floor: "Piso 4",
           units: [
-            { name: "Depa 401", area: "70.18 m²", status: "Disponible" },
+            { name: "Depa 401", area: "70.18 m²", status: "Vendido" },
             { name: "Depa 402", area: "70.00 m²", status: "Disponible" },
           ],
         },
         {
           floor: "Piso 3",
           units: [
-            { name: "Depa 301", area: "70.18 m²", status: "Disponible" },
-            { name: "Depa 302", area: "70.00 m²", status: "Disponible" },
+            { name: "Depa 301", area: "70.18 m²", status: "Vendido" },
+            { name: "Depa 302", area: "70.00 m²", status: "Vendido" },
           ],
         },
         {
           floor: "Piso 2",
           units: [
-            { name: "Depa 201", area: "70.18 m²", status: "Disponible" },
+            { name: "Depa 201", area: "70.18 m²", status: "Vendido" },
             { name: "Depa 202", area: "70.00 m²", status: "Disponible" },
           ],
         },
         {
           floor: "Piso 1",
           units: [
-            { name: "Depa 102", area: "70.00 m²", status: "Disponible" },
+            { name: "Depa 101", area: "70.00 m²", status: "Vendido" },
           ],
         },
         {
           floor: "Cocheras",
           units: [
-            { name: "Cochera 1", area: "14 m²", status: "Disponible" },
-            { name: "Cochera 2", area: "14 m²", status: "Disponible" },
+            { name: "Cochera 1", area: "14 m²", status: "Vendido" },
+            { name: "Cochera 2", area: "14 m²", status: "Vendido" },
           ],
         },
       ],
@@ -341,19 +341,19 @@ export const featuredProjects: Project[] = [
     image: "/images/eterna_primavera/eterna_primavera_card.jpeg",
     imageAlt: "Fachada del proyecto residencial Eterna Primavera",
     cardImage: "/images/eterna_primavera/eterna_primavera_card.jpeg",
-    propertyType: "Departamentos  y minidepartamentos",
-    area: "77 m² ",
+    propertyType: "Departamentos",
+    area: "77 m²",
     areaLabel: "Unidades",
-    startingPrice: "S/ 175,000",
+    startingPrice: "S/ 161,000",
     details: {
       eyebrow: "Tu inversión segura en Las Torrecitas",
       title: "¡Tu nuevo depa está en Eterna Primavera!",
       description:
-        "Eterna Primavera es un exclusivo edificio multifamiliar de 20 departamentos (77 m² panorámicos y 84 m² interiores) en Habilitación Urbana Las Torrecitas Mz. F Lote 3. Con construcción activa en el 8vo piso y entrega programada para Marzo 2027, diseñado para brindarte comodidad y plusvalía.",
+        "Eterna Primavera es un edificio multifamiliar con fachada de concreto y balcones inclinados en Habilitación Urbana Las Torrecitas Mz. F Lote 3. La mayoría ya se vendió: quedan 3 unidades de 19. El Depa 701 (piso 7, con ascensor) tiene 77 m² con vista panorámica, 2 dormitorios, estudio, 2 baños completos, ambiente social integrado y lavandería, desde S/ 161,000 sin acabados o S/ 182,000 con acabados, con S/ 5,000 de descuento al contado. También están disponibles la Azotea 901 y la Cabaña 902 en el piso 9: consulta el área y el precio por WhatsApp.",
       highlights: [
         "Entrega: Marzo 2027",
         "Etapa: Construcción (8vo Piso)",
-        "20 Departamentos",
+        "Últimas 3 unidades",
         "Planos 2D Recibidos",
       ],
       address: "Habilitación Urbana Las Torrecitas Mz. F Lote 3",
@@ -375,22 +375,14 @@ export const featuredProjects: Project[] = [
       brochure: "/documents/brochure-eterna-primavera.pdf",
       delivery: "Marzo 2027",
       constructionStage: "Construcción (Piso 8)",
-      totalUnits: "20 Departamentos",
+      totalUnits: "19 unidades (3 disponibles)",
       currentStatus: "Vigente",
       floors: [
         {
-          floor: "Piso 10",
-          units: [
-            { name: "Depa 1002 (B)", area: "95 m²", status: "Disponible", plan: { level: "10", option: "B" } },
-            { name: "Azotea", status: "Disponible", plan: { level: "10", option: "Azotea" } },
-          ],
-        },
-        {
           floor: "Piso 9",
           units: [
-            { name: "Depa 901", area: "77 m²", status: "Disponible", plan: { level: "9", option: "A" } },
-            { name: "Depa 902", area: "85 m²", status: "Disponible", plan: { level: "9", option: "B" } },
-            { name: "Depa 903", area: "15 m²", status: "Disponible", plan: { level: "9" } },
+            { name: "Azotea 901", status: "Disponible", plan: { level: "9", option: "Azotea" } },
+            { name: "Cabaña 902", status: "Disponible", plan: { level: "9", option: "B" } },
           ],
         },
         {
@@ -470,8 +462,7 @@ export const featuredProjects: Project[] = [
       { label: "6", name: "Sexto nivel", image: "/images/eterna_primavera/Sexto nivel@1x.png", units: ["A", "B"], unitAreas: eternaUnitAreas.slantBottom },
       { label: "7", name: "Séptimo nivel", image: "/images/eterna_primavera/Séptimo nivel@1x.png", units: ["A", "B"], unitAreas: eternaUnitAreas.slantTop },
       { label: "8", name: "Octavo nivel", image: "/images/eterna_primavera/Octavo nivel@1x.png", units: ["A", "B"], unitAreas: eternaUnitAreas.slantTop },
-      { label: "9", name: "Noveno nivel", image: "/images/eterna_primavera/Noveno nivel@1x - copia.png", units: ["A", "B"], unitAreas: eternaUnitAreas.slantTop },
-      { label: "10", name: "Décimo nivel", image: "/images/eterna_primavera/Décimo nivel@1x.png", units: ["Azotea", "B"], unitAreas: eternaUnitAreas.rooftop },
+      { label: "9", name: "Noveno nivel", image: "/images/eterna_primavera/Décimo nivel@1x.png", units: ["Azotea", "B"], unitAreas: eternaUnitAreas.rooftop },
     ],
   },
   {
@@ -585,16 +576,16 @@ export const featuredProjectsEn: Translation<Project[]> = [
     status: "Under construction",
     imageAlt: "Aura Signature residential building at sunset",
     propertyType: "Apartments and Mini-apartments",
-    area: "from 77 m²",
+    area: "from 43 m²",
     details: {
       eyebrow: "Demo view · Project information",
       title: "Your new apartment is at Aura Signature!",
       description:
-        "An exclusive multifamily project with 2, 3 and 4 bedroom apartments, located on Av. Jesús de Nazaret and Pasaje Leticia S/N, Barrio Mollepampa. Designed to give you the comfort, modernity and quality of life your family deserves, with excellent connectivity and top-quality finishes.",
+        "A 10-story multifamily project with an elevator and 37 two-bedroom apartments (43 to 50 m²), all with panoramic views, living room, kitchen-dining room, bathroom and laundry area. Located on Av. Jesús de Nazaret and Pasaje Leticia S/N, Barrio Mollepampa. Available with finishes (from S/ 107,500) or without finishes (from S/ 94,600).",
       highlights: [
         "Delivery: May 2028",
         "Stage: Pre-sale",
-        "2, 3 and 4 Bedroom Apartments",
+        "2-Bedroom Apartments",
         "2D Plans Received",
       ],
       badge: "Active",
@@ -607,7 +598,7 @@ export const featuredProjectsEn: Translation<Project[]> = [
       amenities: [
         { label: "Water" },
         { label: "Elevator" },
-        { label: "2 Parking spaces" },
+        { label: "4 Parking spaces" },
         { label: "Terrace" },
       ],
       companyNote: {
@@ -680,7 +671,7 @@ export const featuredProjectsEn: Translation<Project[]> = [
         { floor: "Floor 4", units: [{ name: "Apt 401" }, { name: "Apt 402" }] },
         { floor: "Floor 3", units: [{ name: "Apt 301" }, { name: "Apt 302" }] },
         { floor: "Floor 2", units: [{ name: "Apt 201" }, { name: "Apt 202" }] },
-        { floor: "Floor 1", units: [{ name: "Apt 102" }] },
+        { floor: "Floor 1", units: [{ name: "Apt 101" }] },
         { floor: "Parking", units: [{ name: "Parking 1" }, { name: "Parking 2" }] },
       ],
     },
@@ -695,15 +686,15 @@ export const featuredProjectsEn: Translation<Project[]> = [
     status: "Under construction",
     imageAlt: "Facade of the Eterna Primavera residential project",
     propertyType: "Apartments",
-    area: "20 apartments",
+    area: "77 m²",
     areaLabel: "Units",
-    startingPrice: "Inquire",
+    startingPrice: "S/ 161,000",
     details: {
       eyebrow: "Your safe investment in Las Torrecitas",
       title: "Your new apartment is at Eterna Primavera!",
       description:
-        "Eterna Primavera is an exclusive multifamily building with 20 apartments (77 m² panoramic and 84 m² interior) in the Las Torrecitas Urban Development, Block F Lot 3. With construction currently on the 8th floor and delivery scheduled for March 2027, it is designed to give you comfort and appreciation.",
-      highlights: ["Delivery: March 2027", "Stage: Construction (8th Floor)", "20 Apartments", "2D Plans Received"],
+        "Eterna Primavera is a multifamily building with a concrete façade and slanted balconies in the Las Torrecitas Urban Development, Block F Lot 3. Most units are already sold: 3 of 19 remain. Apartment 701 (7th floor, with elevator) has 77 m² with a panoramic view, 2 bedrooms, a study, 2 full bathrooms, an integrated living area and a laundry room, from S/ 161,000 without finishes or S/ 182,000 with finishes, with a S/ 5,000 cash discount. Rooftop 901 and Cabin 902 on the 9th floor are also available: ask for the area and price on WhatsApp.",
+      highlights: ["Delivery: March 2027", "Stage: Construction (8th Floor)", "Last 3 units", "2D Plans Received"],
       address: "Las Torrecitas Urban Development, Block F Lot 3",
       badge: "Active",
       photoCaption: [
@@ -721,11 +712,10 @@ export const featuredProjectsEn: Translation<Project[]> = [
       },
       delivery: "March 2027",
       constructionStage: "Construction (Floor 8)",
-      totalUnits: "20 Apartments",
+      totalUnits: "19 units (3 available)",
       currentStatus: "Active",
       floors: [
-        { floor: "Floor 10", units: [{ name: "Apt 1002 (B)" }, { name: "Rooftop", plan: { option: "Rooftop" } }] },
-        { floor: "Floor 9", units: [{ name: "Apt 901" }, { name: "Apt 902" }, { name: "Apt 903" }] },
+        { floor: "Floor 9", units: [{ name: "Rooftop 901", plan: { option: "Rooftop" } }, { name: "Cabin 902" }] },
         { floor: "Floor 8", units: [{ name: "Apt 801" }, { name: "Apt 802" }] },
         { floor: "Floor 7", units: [{ name: "Apt 701" }, { name: "Apt 702" }] },
         { floor: "Floor 6", units: [{ name: "Apt 601" }, { name: "Apt 602" }] },
@@ -745,8 +735,7 @@ export const featuredProjectsEn: Translation<Project[]> = [
       { name: "Sixth level" },
       { name: "Seventh level" },
       { name: "Eighth level" },
-      { name: "Ninth level" },
-      { name: "Tenth level", units: ["Rooftop"] },
+      { name: "Ninth level", units: ["Rooftop"] },
     ],
   },
   {

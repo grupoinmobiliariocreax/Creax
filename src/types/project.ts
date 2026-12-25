@@ -4,7 +4,7 @@ export interface ProjectUnit {
   /** Metraje opcional, por ejemplo "77 m²". */
   area?: string;
   /** Sin estado (por ejemplo la azotea) se muestra como "Consultar" y no entra en los contadores. */
-  status?: "Disponible" | "Vendido";
+  status?: "Disponible" | "Separado" | "Vendido";
   /** Plano al que lleva el clic (solo unidades disponibles): nivel del botón ("9") y opción ("A", "B", "Azotea"). */
   plan?: ProjectUnitPlanLink;
 }

@@ -352,3 +352,55 @@
   background: #e9f7ec;
   box-shadow: 0 2px 6px rgb(47 168 79 / 18%);
 }
+
+/* Vendido: rojo transparente. Separado: anaranjado. */
+.availability-board-unit--sold,
+.availability-board--compact .availability-board-unit--sold {
+  border-color: rgb(224 69 58 / 30%);
+  background: rgb(224 69 58 / 10%);
+  color: #8f2a22;
+}
+
+.availability-board--compact .availability-board-unit--sold .availability-board-unit-area {
+  color: #b5655e;
+}
+
+.availability-board-chip--reserved {
+  background: #fff0e0;
+  color: #a34d00;
+}
+
+.availability-board-chip--reserved i {
+  background: #f57c00;
+}
+
+.availability-board-unit--reserved,
+.availability-board--compact .availability-board-unit--reserved {
+  border-color: rgb(245 124 0 / 40%);
+  background: rgb(245 124 0 / 14%);
+  color: var(--navy);
+}
+
+.availability-board-unit--reserved .availability-board-unit-status {
+  background: #ffdcb5;
+  color: #a34d00;
+}
+
+.availability-board--compact .availability-board-unit--reserved .availability-board-unit-status {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #f57c00;
+  color: transparent;
+  font-size: 0;
+}
+
+.availability-board--compact .availability-board-unit--sold {
+  border-left-color: #e0453a;
+}
+
+.availability-board--compact .availability-board-unit--reserved {
+  border-left-color: #f57c00;
+}
